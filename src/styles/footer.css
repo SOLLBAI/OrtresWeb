@@ -12,8 +12,9 @@
 /* macOS look: the system font (SF Pro on a Mac, Segoe UI on Windows), small grey links, frosted-glass social buttons. */
 .fin{z-index:1}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,max-content);column-gap:clamp(40px,6.4vw,108px);padding:72px 22px 56px}
-.fword{display:inline-flex;align-items:center;gap:.4em;color:#f5f5f7;text-decoration:none;font:600 clamp(24px,2vw,30px)/1 var(--sf);letter-spacing:-.02em}
-.fword .mark{width:.8em;height:.8em}
+.fword{display:inline-flex;align-items:center;gap:14px;color:#f5f5f7;text-decoration:none;font:600 clamp(24px,2vw,30px)/1 var(--sf);letter-spacing:-.02em}
+.fword .mark{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 6px 20px rgba(0,0,0,.45)}
+.fword .wm{display:block;width:auto;height:22px}
 .ftag{margin:14px 0 26px;max-width:23em;color:#a1a1a6;font:400 15px/1.45 var(--sf);letter-spacing:-.01em}
 .soc{display:flex;align-items:center;gap:10px}
 .soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#e8e8ed;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);

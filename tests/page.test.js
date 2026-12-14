@@ -9,9 +9,10 @@ describe('page', () => {
     for (const id of ids) expect(html, `#${id}`).toContain(`id="${id}"`);
   });
 
-  it('has one tab per download in config.js', async () => {
-    const { DOWNLOADS } = await import('../src/config.js');
-    for (const os of Object.keys(DOWNLOADS)) expect(html).toContain(`data-os="${os}"`);
+  it('has one tab per install method, and every OS opens on one of them', async () => {
+    const { DOWNLOADS, INSTALL } = await import('../src/config.js');
+    for (const k of Object.keys(INSTALL)) expect(html).toContain(`data-tab="${k}"`);
+    for (const d of Object.values(DOWNLOADS)) expect(INSTALL).toHaveProperty(d.tab);
   });
 
   it('keeps section links pointing at real sections', () => {

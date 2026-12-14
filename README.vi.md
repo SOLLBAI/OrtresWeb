@@ -26,8 +26,8 @@ npm test          # chạy test
 
 Sửa `src/config.js`:
 
-- `DOWNLOADS`: lệnh cài và link tải thật cho từng hệ điều hành. Hiện là chỗ giữ tạm (`ortres.example`), nút tải
-  chưa dẫn đi đâu.
+- `INSTALL`: các lệnh cài hiện ở hero (curl, PowerShell, npx), lấy theo hướng dẫn cài của Ortres.
+- `DOWNLOADS`: link tải cho từng hệ điều hành. Hiện để `#`, nên nút tải chưa dẫn đi đâu.
 - `JELLY_VIDEO`: video sứa đang phát thẳng từ Pexels. Nên tải một bản về `public/assets/` rồi trỏ `src` vào đó.
 
 ## Tài liệu

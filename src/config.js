@@ -1,11 +1,19 @@
 // Settings for whoever runs the site. Nothing else needs editing to go live.
 
-// Install commands and direct downloads, one per OS. ortres.example is a placeholder domain and '#' means
-// "no link yet": the button then does nothing. `sh` is the prompt shown before the command (never copied).
+// Install by command, one tab each (from docs/user/install.md in the Ortres repo). `os` is shown on the right,
+// `sh` is the prompt drawn before each line (never copied), and Copy copies every line.
+const RAW = 'https://raw.githubusercontent.com/SOLLBAI/Ortres/main/scripts';
+export const INSTALL = {
+  curl: { os: 'macOS · Linux',     sh: '$', lines: [`curl -fsSL ${RAW}/install.sh | sh`, 't3'] },
+  ps1:  { os: 'Windows',           sh: '>', lines: [`irm ${RAW}/install.ps1 | iex`, 't3'] },
+  npx:  { os: 'Any OS · Node.js',  sh: '$', lines: ['npx ortres@latest'] },
+};
+
+// The download button, per visitor OS. '#' means "no link yet": the button then does nothing.
 export const DOWNLOADS = {
-  win:   { name: 'Windows', sh: '>', cmd: 'irm https://ortres.example/install.ps1 | iex', url: '#' },
-  mac:   { name: 'macOS',   sh: '$', cmd: 'curl -fsSL https://ortres.example/install.sh | sh', url: '#' },
-  linux: { name: 'Linux',   sh: '$', cmd: 'curl -fsSL https://ortres.example/install.sh | sh', url: '#' },
+  win:   { name: 'Windows', tab: 'ps1',  url: '#' },
+  mac:   { name: 'macOS',   tab: 'curl', url: '#' },
+  linux: { name: 'Linux',   tab: 'curl', url: '#' },
 };
 
 // The jellyfish clip behind the hero, streamed from Pexels (free licence, edits allowed, no credit required; its CDN

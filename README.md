@@ -26,8 +26,8 @@ npm test          # run the tests
 
 Edit `src/config.js`:
 
-- `DOWNLOADS`: the real install command and download link for each OS. These are placeholders for now
-  (`ortres.example`), and the download button does not go anywhere yet.
+- `INSTALL`: the install commands shown in the hero (curl, PowerShell, npx), taken from Ortres's install guide.
+- `DOWNLOADS`: the download link for each OS. These are `#` for now, so the download button does not go anywhere yet.
 - `JELLY_VIDEO`: the jellyfish clip streams straight from Pexels. Save a copy under `public/assets/` and point `src`
   at it.
 

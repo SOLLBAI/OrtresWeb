@@ -25,9 +25,9 @@
   .badges{grid-template-columns:1fr}
   .badges span{padding-left:20px;border-bottom:1px solid rgba(255,255,255,.08)}
   .badges span:last-child{border-bottom:0}
-  .cmd code{white-space:normal;word-break:break-all;font-size:12px}
-  .dlt{display:none}
-  .dlh{justify-content:space-between}
+  .cmd code{font-size:12px;padding:14px 14px}
+  .copy{min-width:70px}
+  .dlos{display:none}
   .block{padding:96px 18px 64px}
   .steps{grid-template-columns:1fr;gap:36px;margin-top:48px;text-align:center}
   .si{margin:0 auto}

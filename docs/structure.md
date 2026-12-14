@@ -16,7 +16,7 @@ Ba cảnh động, vẽ bằng một shader WebGL2 theo kiểu chấm halftone:
 ```
 OrtresWeb/
 ├── index.html             Khung trang; phần thân do components/ tạo lúc build
-├── public/                Favicon, logo các agent (giữ nguyên tên khi build)
+├── public/                Favicon, logo Ortres (brand/), logo các agent (giữ nguyên tên khi build)
 ├── src/
 │   ├── main.js            Điểm vào: font, CSS, gọi App
 │   ├── App.js             Khởi động: gắn nút, tạo WebGL, nạp ảnh và video, chạy vòng lặp
