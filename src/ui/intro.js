@@ -26,7 +26,7 @@ export function noGL() {
 export const setWaiting = (on) => root.classList.toggle('wait', on);
 
 // The headline's second line types itself: hold a phrase, delete it, type the next, repeat.
-const PHRASES = ['từ một giọt nước.', 'từ một dòng lệnh.', 'từ một agent.'].map((s) => [...s.normalize('NFC')]);
+const PHRASES = ['every coding agent.', 'Claude Code.', 'Codex.', 'Cursor.', 'OpenCode.'].map((s) => [...s.normalize('NFC')]);
 function typeHeadline() {
   const el = $('tw');
   let i = 0, n = PHRASES[0].length, deleting = true;

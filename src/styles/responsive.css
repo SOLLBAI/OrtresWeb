@@ -31,6 +31,12 @@
   .steps{grid-template-columns:1fr}
   .steps article{border-bottom:1px solid var(--ln)}
   .steps article:last-child{border-bottom:0}
+  .alist{grid-template-columns:repeat(2,1fr)}
+  .alist li{padding:18px 22px}
+  .alist li:nth-child(5n){border-right:1px solid var(--ln)}
+  .alist li:nth-child(2n){border-right:0}
+  .alist li:nth-last-child(-n+5){border-bottom:1px solid var(--ln)}
+  .alist li:nth-last-child(-n+2){border-bottom:0}
   .fcta{padding:56px 18px 44px}
   .fgrid{gap:40px 20px;padding:44px 18px 36px}
   .fmeta{margin:0 18px;padding:16px 0;font-size:13.5px}

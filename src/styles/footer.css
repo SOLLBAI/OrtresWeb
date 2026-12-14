@@ -1,7 +1,7 @@
 /* Footer: the call to action on plain ground, then links and copyright over the dusk sky of the cliff scene.
    The person, sun and sea sit below; script keeps every word off them (src/scenes/cliff.js, footSpace). */
 .fcta{padding:80px 22px 64px}
-.fcta h2{margin:20px 0 30px;font:300 clamp(36px,4.6vw,64px)/1.03 var(--sans);letter-spacing:-.028em}
+.fcta h2{margin:20px 0 30px;font:500 clamp(36px,4.6vw,64px)/1.03 var(--sans);letter-spacing:-.035em}
 .fsky{position:relative}
 .fscene{position:absolute;inset:0;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.8) 13%,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.8) 13%,#000 30%)}

@@ -32,7 +32,7 @@ function setPaused(v) {
   S.paused = v;
   liveB.classList.toggle('off', v);
   liveB.lastElementChild.textContent = v ? 'PAUSED' : 'LIVE';
-  liveB.setAttribute('aria-label', v ? 'Phát chuyển động' : 'Tạm dừng chuyển động');
+  liveB.setAttribute('aria-label', v ? 'Play motion' : 'Pause motion');
   if (S.glReady) vidSync();
 }
 
@@ -73,7 +73,7 @@ function frame(ms) {
   pollPrograms();
   if (S.introOn) {
     const ready = progReady(0);
-    if (waiting === ready) { waiting = !ready; setWaiting(waiting); }   // "Đang chuẩn bị" while the shader compiles
+    if (waiting === ready) { waiting = !ready; setWaiting(waiting); }   // "Preparing" while the shader compiles
     if (!ready) clock.start = ms;                          // the intro clock starts once its shader is ready
     const t = (ms - clock.start) / 1000;
     if (ready && setupView(SCR, { t })) {

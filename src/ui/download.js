@@ -9,7 +9,7 @@ export function initDownload() {
   const setOS = (k) => {
     const d = DOWNLOADS[k];
     cmd.textContent = d.cmd; cmd.dataset.sh = d.sh;
-    btn.lastElementChild.textContent = 'Tải cho ' + d.name; btn.href = d.url;
+    btn.lastElementChild.textContent = 'Download for ' + d.name; btn.href = d.url;
     tabs.forEach((b) => { const on = b.dataset.os === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   };
 
@@ -34,8 +34,8 @@ export function initDownload() {
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
       try { ok = document.execCommand('copy'); } catch { ok = false; }
     }
-    copy.textContent = ok ? 'Đã chép ✓' : /mac/i.test(navigator.platform) ? '⌘ + C' : 'Ctrl + C';
-    clearTimeout(reset); reset = setTimeout(() => { copy.textContent = 'Sao chép'; }, 1800);
+    copy.textContent = ok ? 'Copied ✓' : /mac/i.test(navigator.platform) ? '⌘ + C' : 'Ctrl + C';
+    clearTimeout(reset); reset = setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   };
   btn.addEventListener('click', (e) => { if (btn.getAttribute('href') === '#') e.preventDefault(); });
 }

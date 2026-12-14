@@ -87,8 +87,10 @@ Shader rất lớn. Dịch cả khối một lần có máy mất hơn một ph�
 | --- | --- |
 | Lệnh cài, link tải | `src/config.js` (`DOWNLOADS`) |
 | Video sứa (nên tự lưu một bản trước khi lên mạng) | `src/config.js` (`JELLY_VIDEO`) |
-| Chữ trên trang | `index.html` |
+| Chữ trên trang (tiếng Anh) | `index.html` |
 | Các câu tự gõ ở tiêu đề | `src/ui/intro.js` (`PHRASES`) |
+| Danh sách agent | `index.html` (`.alist`) |
+| Nhãn nút tải, nút chép | `src/ui/download.js` |
 | Màu, font của chữ và nút | `src/styles/tokens.css` |
 | Màu của cảnh (tông tím) | `src/shaders/style.glsl` (`violet`, `dusk`) |
 | Ảnh cảnh vách đá | thay ảnh mẫu, chạy `python tools/prep_hero.py`, rồi tăng `CLIFF_VERSION` trong `src/gl/textures.js` |

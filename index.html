@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ortres — Mọi thứ bắt đầu từ một giọt nước</title>
-<meta name="description" content="Ortres – bộ khung điều phối AI agent, từ laptop tới cả đội máy.">
+<title>Ortres — One app for every coding agent</title>
+<meta name="description" content="Ortres is a minimal, open-source GUI for coding agents. Bring your own subscription and run Claude Code, Codex, Cursor and more from desktop, web or phone.">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -16,55 +16,59 @@
 <canvas id="glow" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 <button class="skip" id="skip" type="button">SKIP</button>
-<div class="prep" aria-hidden="true">Đang chuẩn bị</div>
+<div class="prep" aria-hidden="true">Preparing</div>
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Ortres – lên đầu trang"><svg class="mark" viewBox="0 0 15 15" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="2.3"/><circle cx="7.5" cy="2.5" r="1.8"/><circle cx="12.5" cy="2.5" r="1.2"/><circle cx="2.5" cy="7.5" r="1.8"/><circle cx="7.5" cy="7.5" r="1.2"/><circle cx="12.5" cy="7.5" r=".7"/><circle cx="2.5" cy="12.5" r="1.2"/><circle cx="7.5" cy="12.5" r=".7"/><circle cx="12.5" cy="12.5" r=".35"/></g></svg><b>ORTRES</b><span class="tagx">/ AGENT HARNESS</span></a>
-    <nav class="links" aria-label="Điều hướng chính"><a href="#">Home</a><a href="#">Product</a><a href="#">News</a><a href="#">Careers</a></nav>
-    <div class="act"><a class="btn sm" href="#">Contact us <span aria-hidden="true">↗</span></a></div>
+    <a class="brand" href="#top" aria-label="Ortres, back to top"><svg class="mark" viewBox="0 0 15 15" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="2.3"/><circle cx="7.5" cy="2.5" r="1.8"/><circle cx="12.5" cy="2.5" r="1.2"/><circle cx="2.5" cy="7.5" r="1.8"/><circle cx="7.5" cy="7.5" r="1.2"/><circle cx="12.5" cy="7.5" r=".7"/><circle cx="2.5" cy="12.5" r="1.2"/><circle cx="7.5" cy="12.5" r=".7"/><circle cx="12.5" cy="12.5" r=".35"/></g></svg><b>ORTRES</b><span class="tagx">/ CODING AGENTS</span></a>
+    <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#agents">Agents</a><a href="#">Docs</a><a href="#">Changelog</a></nav>
+    <div class="act"><a class="btn sm" href="#">GitHub <span aria-hidden="true">↗</span></a></div>
   </div>
 </header>
 
 <main>
   <section class="hero" id="top" aria-labelledby="hero-h">
     <div class="view" id="vOcean">
-      <canvas class="vc" role="img" aria-label="Con sứa phát sáng giữa làn nước tối, đàn cá nhỏ ánh bạc lượn quanh – vẽ bằng chấm"></canvas>
+      <canvas class="vc" role="img" aria-label="A glowing jellyfish in dark water with a school of small silver fish around it, drawn in dots"></canvas>
       <canvas class="vg" aria-hidden="true"></canvas>
     </div>
     <div class="wrap sec hfr">
       <div class="hmeta">
-        <p class="lbl"><span class="sq">■</span>AI agent harness · từ laptop tới cả đội máy</p>
-        <button class="live" id="live" type="button" aria-label="Tạm dừng chuyển động"><i></i><span>LIVE</span></button>
+        <p class="lbl"><span class="sq">■</span>Open source · Bring your own subscription</p>
+        <button class="live" id="live" type="button" aria-label="Pause motion"><i></i><span>LIVE</span></button>
       </div>
       <div class="hl">
-        <h1 id="hero-h">Mọi thứ bắt đầu<br><span class="ac"><span id="tw" aria-hidden="true">từ một giọt nước.</span><span class="sr">từ một giọt nước.</span></span></h1>
-        <p class="lead">Ortres điều phối các AI agent của bạn trong một bộ khung chung — chạy trên laptop hôm nay, mở rộng ra cả đội máy ngày mai.</p>
+        <h1 id="hero-h">One app for<br><span class="ac"><span id="tw" aria-hidden="true">every coding agent.</span><span class="sr">every coding agent.</span></span></h1>
+        <p class="lead">Ortres is a minimal, open-source GUI for the coding agents you already pay for. Run them side by side, and pick up any thread from your desktop, the web or your phone.</p>
         <div class="row">
-          <a class="btn" id="dlbtn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg><span>Tải về</span></a>
-          <a class="btn ghost" href="#">Xem tài liệu <span aria-hidden="true">↗</span></a>
+          <a class="btn" id="dlbtn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg><span>Download</span></a>
+          <a class="btn ghost" href="#">Read the docs <span aria-hidden="true">↗</span></a>
         </div>
         <!-- Install commands and download links come from src/config.js -->
         <div class="dl" id="dl">
-          <div class="dlh"><span class="lbl">Cài bằng lệnh</span>
-            <div class="tabs" role="tablist" aria-label="Hệ điều hành"><button class="tab" role="tab" data-os="win" type="button">Windows</button><button class="tab" role="tab" data-os="mac" type="button">macOS</button><button class="tab" role="tab" data-os="linux" type="button">Linux</button></div>
+          <div class="dlh"><span class="lbl">Or install from the terminal</span>
+            <div class="tabs" role="tablist" aria-label="Operating system"><button class="tab" role="tab" data-os="win" type="button">Windows</button><button class="tab" role="tab" data-os="mac" type="button">macOS</button><button class="tab" role="tab" data-os="linux" type="button">Linux</button></div>
           </div>
-          <div class="cmd" role="tabpanel"><code id="dlcmd"></code><button class="copy" id="dlcopy" type="button" aria-label="Sao chép lệnh cài">Sao chép</button></div>
+          <div class="cmd" role="tabpanel"><code id="dlcmd"></code><button class="copy" id="dlcopy" type="button" aria-label="Copy install command">Copy</button></div>
         </div>
       </div>
-      <div class="badges"><span><i class="sq">■</i>Một lệnh là cài xong</span><span><i class="sq">■</i>Windows · macOS · Linux</span><span><i class="sq">■</i>Từ laptop tới cả đội máy</span></div>
+      <div class="badges"><span><i class="sq">■</i>MIT licensed</span><span><i class="sq">■</i>Windows · macOS · Linux</span><span><i class="sq">■</i>Desktop · Web · Mobile</span></div>
     </div>
   </section>
   <div class="wrap">
     <div class="sec hatch" aria-hidden="true"></div>
-    <section class="sec how" aria-labelledby="how-h">
-      <div class="sh"><span class="num">01</span><span class="lbl">Cách hoạt động</span></div>
-      <h2 id="how-h">Từ một dòng lệnh<br><span class="dim">tới cả đội máy.</span></h2>
+    <section class="sec how" id="how" aria-labelledby="how-h">
+      <div class="sh"><span class="num">01</span><span class="lbl">How it works</span></div>
+      <h2 id="how-h">One window.<br><span class="dim">Every agent, every device.</span></h2>
       <div class="steps">
-        <article><span class="sn">01</span><h3>Cài bằng một lệnh</h3><p>Chọn hệ điều hành, chép lệnh ở đầu trang rồi dán vào terminal.</p></article>
-        <article><span class="sn">02</span><h3>Kết nối agent</h3><p>Đưa agent và công cụ của bạn vào một bộ khung chung: ý định, định tuyến, bộ nhớ, rào chắn, quan sát.</p></article>
-        <article><span class="sn">03</span><h3>Chạy ở mọi nơi</h3><p>Bắt đầu trên laptop, mở rộng ra cả đội máy khi cần — vẫn một cách làm.</p></article>
+        <article><span class="sn">01</span><h3>Install in a minute</h3><p>Get the desktop app or paste one command into your terminal. No account, no sign-up.</p></article>
+        <article><span class="sn">02</span><h3>Bring your own agents</h3><p>Ortres drives the agent CLIs you already use, on your own subscriptions. Threads, diffs and checkpoints live in one place.</p></article>
+        <article><span class="sn">03</span><h3>Work from anywhere</h3><p>Your machine is the server. Connect from a browser or the mobile app over your local network, Tailscale or a tunnel.</p></article>
       </div>
+    </section>
+    <section class="sec agents" id="agents" aria-labelledby="agents-h">
+      <div class="sh"><span class="num">02</span><span class="lbl" id="agents-h">Works with</span></div>
+      <ul class="alist"><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Grok</li><li>OpenCode</li><li>Antigravity</li><li>Kiro</li><li>Pi</li><li>Muse Code</li><li>fx</li></ul>
     </section>
     <div class="sec hatch" aria-hidden="true"></div>
   </div>
@@ -73,38 +77,38 @@
 <footer class="foot">
   <div class="wrap">
     <section class="sec fcta" aria-labelledby="cta-h">
-      <p class="lbl"><span class="sq">■</span>Bắt đầu ngay</p>
-      <h2 id="cta-h">…và lớn lên<br><span class="ac">thành đại dương.</span></h2>
+      <p class="lbl"><span class="sq">■</span>Get started</p>
+      <h2 id="cta-h">Start with one drop.<br><span class="ac">Grow into an ocean.</span></h2>
       <div class="row">
-        <a class="btn" href="#dl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Tải Ortres</a>
-        <a class="btn ghost" href="#">Contact us <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="#dl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Download Ortres</a>
+        <a class="btn ghost" href="#">Star on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </div>
   <div class="fsky">
     <div class="view fscene" id="vFoot">
-      <canvas class="vc" role="img" aria-label="Người đứng trên vách đá nhìn ra biển động lúc hoàng hôn – vẽ bằng chấm"></canvas>
+      <canvas class="vc" role="img" aria-label="A person on a cliff looking out at a rough sea at sunset, drawn in dots"></canvas>
       <canvas class="vg" aria-hidden="true"></canvas>
     </div>
     <div class="wrap fin">
       <div class="fgrid">
         <div class="fbrand">
-          <a class="fword" href="#top" aria-label="Ortres – lên đầu trang"><svg class="mark" viewBox="0 0 15 15" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="2.3"/><circle cx="7.5" cy="2.5" r="1.8"/><circle cx="12.5" cy="2.5" r="1.2"/><circle cx="2.5" cy="7.5" r="1.8"/><circle cx="7.5" cy="7.5" r="1.2"/><circle cx="12.5" cy="7.5" r=".7"/><circle cx="2.5" cy="12.5" r="1.2"/><circle cx="7.5" cy="12.5" r=".7"/><circle cx="12.5" cy="12.5" r=".35"/></g></svg>Ortres</a>
-          <p class="ftag">One Root. Một bộ khung chung cho mọi AI agent của bạn — từ laptop tới cả đội máy.</p>
+          <a class="fword" href="#top" aria-label="Ortres, back to top"><svg class="mark" viewBox="0 0 15 15" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="2.5" r="2.3"/><circle cx="7.5" cy="2.5" r="1.8"/><circle cx="12.5" cy="2.5" r="1.2"/><circle cx="2.5" cy="7.5" r="1.8"/><circle cx="7.5" cy="7.5" r="1.2"/><circle cx="12.5" cy="7.5" r=".7"/><circle cx="2.5" cy="12.5" r="1.2"/><circle cx="7.5" cy="12.5" r=".7"/><circle cx="12.5" cy="12.5" r=".35"/></g></svg>Ortres</a>
+          <p class="ftag">A minimal, open-source GUI for coding agents. Bring your own subscription.</p>
           <div class="soc">
             <a href="#" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
             <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
             <a href="#" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
           </div>
         </div>
-        <nav class="fcol" aria-label="Sản phẩm"><h4>Sản phẩm</h4><a href="#dl">Tải về</a><a href="#">Tài liệu</a><a href="#">Bảng giá</a><a href="#">Nhật ký thay đổi</a></nav>
-        <nav class="fcol" aria-label="Công ty"><h4>Công ty</h4><a href="#">Giới thiệu</a><a href="#">News</a><a href="#">Careers</a><a href="#">Contact us</a></nav>
-        <nav class="fcol" aria-label="Tài nguyên"><h4>Tài nguyên</h4><a href="#">Hướng dẫn</a><a href="#">Cộng đồng</a><a href="#">Trạng thái</a><a href="#">Bảo mật</a></nav>
+        <nav class="fcol" aria-label="Product"><h4>Product</h4><a href="#dl">Download</a><a href="#">Docs</a><a href="#">Changelog</a><a href="#">Roadmap</a></nav>
+        <nav class="fcol" aria-label="Community"><h4>Community</h4><a href="#">GitHub</a><a href="#">Discord</a><a href="#">X</a><a href="#">Contributing</a></nav>
+        <nav class="fcol" aria-label="Legal"><h4>Legal</h4><a href="#">MIT license</a><a href="#">Trademark</a><a href="#">Security</a><a href="#">Privacy</a></nav>
       </div>
       <div class="fmeta">
-        <span>© 2026 Ortres. Bảo lưu mọi quyền.</span>
-        <span class="fhint">Chạm vào mặt nước</span>
-        <span class="fact"><button id="replay" type="button">Xem lại intro</button><a href="#top">Lên đầu trang ↑</a></span>
+        <span>© 2026 Ortres. Code under MIT.</span>
+        <span class="fhint">Touch the water</span>
+        <span class="fact"><button id="replay" type="button">Replay intro</button><a href="#top">Back to top ↑</a></span>
       </div>
     </div>
     <div class="fspace" aria-hidden="true"></div>

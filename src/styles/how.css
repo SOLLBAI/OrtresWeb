@@ -1,9 +1,15 @@
-/* 01 · How it works. */
+/* 01 · How it works, 02 · Works with. */
 .sh{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--ln)}
 .sh .num{font:500 11px/1 var(--mono);color:var(--ac);border:1px solid var(--ln2);padding:6px 8px}
-.how h2{margin:0;padding:44px 22px 40px;font:300 clamp(30px,3.3vw,46px)/1.08 var(--sans);letter-spacing:-.022em}
+.how h2{margin:0;padding:44px 22px 40px;font:500 clamp(30px,3.4vw,48px)/1.06 var(--sans);letter-spacing:-.032em}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln)}
 .steps article{padding:26px 22px 34px}
 .sn{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--ln2);font:500 12px/1 var(--mono);color:var(--ac)}
-.steps h3{margin:26px 0 8px;font:500 18px/1.3 var(--sans);letter-spacing:-.01em}
-.steps p{margin:0;color:#a8a3bb;font-size:14.5px;line-height:1.6}
+.steps h3{margin:26px 0 10px;font:500 19px/1.3 var(--sans);letter-spacing:-.018em}
+.steps p{margin:0;max-width:30em;color:#a8a3bb;font-size:15px;line-height:1.6}
+.agents{border-top:1px solid var(--ln)}
+.alist{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none}
+.alist li{padding:22px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pl);transition:color .2s,background .2s}
+.alist li:nth-child(5n){border-right:0}
+.alist li:nth-last-child(-n+5){border-bottom:0}
+.alist li:hover{color:var(--tx);background:rgba(185,167,255,.05)}
