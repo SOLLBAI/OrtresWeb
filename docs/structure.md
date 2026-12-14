@@ -24,7 +24,7 @@ OrtresWeb/
 │   ├── state.js           Trạng thái dùng chung (S, chỉ đọc) và các hàm set…
 │   ├── assets/images/     Ảnh cảnh vách đá
 │   ├── components/        Mỗi phần trang một file: Header, Hero, Download, LiveButton,
-│   │                      HowItWorks, Agents, Footer, IntroOverlay; Page.js ghép lại
+│   │                      AppShot, HowItWorks, Agents, Footer, IntroOverlay; Page.js ghép lại
 │   ├── features/          Mỗi cảnh một thư mục: code + shader của cảnh đó
 │   │   ├── intro/         scene.js, flow.js (chuyển intro ⇄ trang), intro.glsl
 │   │   ├── ocean/         index.js, video.js, frameCache.js, school.js, ocean.glsl
@@ -74,6 +74,7 @@ qua lại liền mạch. Máy thiếu bộ nhớ GPU thì quay về kiểu lặp
 | Chữ của một phần trang | file tương ứng trong `src/components/` |
 | Các câu tự gõ ở tiêu đề | `src/components/Hero.js` (`PHRASES`) |
 | Danh sách agent, logo | `src/components/Agents.js` (`AGENTS`), logo trong `public/agents/` |
+| Cửa sổ app (dựng bằng HTML theo ảnh chụp màn hình New thread của Ortres) | `src/components/AppShot.js` |
 | Màu, font giao diện | `src/styles/tokens.css` |
 | Màu cảnh | `src/services/webgl/shaders/style.glsl` (`violet`, `dusk`) |
 | Ảnh vách đá | thay ảnh mẫu, chạy `python tools/prep_hero.py` |

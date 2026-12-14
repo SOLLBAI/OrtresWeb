@@ -1,6 +1,6 @@
 // Floating top bar: brand on the left, a pill of section links in the middle (the section on screen is lit), GitHub
 // and the download button on the right. It floats over every section, so each one can fill the screen.
-const LINKS = [['top', 'Overview'], ['how', 'How it works'], ['agents', 'Agents'], ['get', 'Download']];
+const LINKS = [['top', 'Overview'], ['app', 'App'], ['how', 'How it works'], ['agents', 'Agents'], ['get', 'Download']];
 
 export const Header = () => `<header class="top">
   <a class="brand" href="#top" aria-label="Ortres, back to top"><img class="mark" src="./brand/ortres-mark-flat.svg" alt="" width="26" height="26"><img class="wm" src="./brand/ortres-wordmark.svg" alt="Ortres" width="104" height="15"></a>

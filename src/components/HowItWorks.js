@@ -17,7 +17,7 @@ const step = ([icon, title, text]) => `<article>
         </article>`;
 
 export const HowItWorks = () => `<section class="block how" id="how" aria-labelledby="how-h">
-      <p class="lbl"><span class="num">01</span>How it works</p>
+      <p class="lbl"><span class="num">02</span>How it works</p>
       <h2 id="how-h">Up and running <span class="dim">in a minute.</span></h2>
       <div class="steps">
         ${STEPS.map(step).join('\n        ')}
