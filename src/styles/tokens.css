@@ -2,4 +2,6 @@
 :root{--bg:#07060b;--tx:#f4f0ff;--mu:#9a95ad;--dim:#6b677e;--ac:#b9a7ff;
   --ln:rgba(185,167,255,.14);--ln2:rgba(185,167,255,.3);--pl:rgba(236,230,255,.62);
   --sans:"Inter Tight","Inter","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --glass:rgba(255,255,255,.07);--glass-ln:rgba(255,255,255,.14);--glass-blur:blur(22px) saturate(180%);
   }

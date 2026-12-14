@@ -1,10 +1,10 @@
-// Install by command: OS tabs, the command for the chosen OS, a copy button, and the download button's label.
+// Install by command, drawn as a small macOS terminal window: OS tabs, the command for the chosen OS, a copy button, and the download button's label.
 // Commands and links come from src/config.js.
 import { $ } from '../utils/dom.js';
 import { DOWNLOADS } from '../config.js';
 
 export const Download = () => `<div class="dl" id="dl">
-          <div class="dlh"><span class="lbl">Or use the terminal</span>
+          <div class="dlh"><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span><span class="dlt">Or use the terminal</span>
             <div class="tabs" role="tablist" aria-label="Operating system"><button class="tab" role="tab" data-os="win" type="button">Windows</button><button class="tab" role="tab" data-os="mac" type="button">macOS</button><button class="tab" role="tab" data-os="linux" type="button">Linux</button></div>
           </div>
           <div class="cmd" role="tabpanel"><code id="dlcmd"></code><button class="copy" id="dlcopy" type="button" aria-label="Copy install command">Copy</button></div>
