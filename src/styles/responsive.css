@@ -37,7 +37,7 @@
   .alist{gap:10px;margin-top:36px}
   .alist li{padding:10px 15px 10px 12px;font-size:14px}
   .win{margin-top:32px}
-  .wbody{grid-template-columns:1fr;aspect-ratio:auto;min-height:520px}
+  .wbody{grid-template-columns:1fr;height:auto;min-height:480px}
   .rail,.wsearch,.wtools .ic{display:none}
   .main{padding:12px}
   .cfoot{flex-wrap:wrap;justify-content:center}
