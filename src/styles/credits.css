@@ -1,0 +1,14 @@
+/* The scroll track (gives the page its height) and the end credits. */
+.track { position: relative; z-index: 0; pointer-events: none; }
+.credits { position: relative; z-index: 5; min-height: 46vh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; gap: 22px; padding: 0 var(--pad) 24px; color: var(--dim); background: linear-gradient(rgba(3, 2, 7, 0), rgba(3, 2, 7, .82) 62%); }
+.credits__roll { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 18px 32px; max-width: 70rem; margin: 0; }
+.credits dt { margin: 0 0 6px; }
+.credits dd { margin: 0; font-size: 14px; color: var(--muted); }
+.credits__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.credits__end p { margin: 0; }
+.again { min-height: 32px; color: var(--muted); transition: color var(--t) var(--ease); }
+.again:hover { color: var(--lav); }
+
+@media (max-width: 760px) {
+  .credits__end { flex-direction: column; align-items: flex-start; }
+}

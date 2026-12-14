@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#050409" />
+<meta name="description" content="Ortres is the orchestration harness for autonomous AI agents. One Root: a short film in five shots, drawn live in your browser. Download the app." />
+<title>Ortres · One Root</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="./assets/brand/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
+</head>
+<body class="is-loading">
+<a class="skip" href="#rail">Skip to the chapters</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<!-- loading screen -->
+<div class="veil" id="veil">
+  <div class="veil__in">
+    <div class="veil__logo" aria-hidden="true">
+      <img src="./assets/brand/ortres-mark.svg" alt="" width="72" height="72" />
+      <img src="./assets/brand/ortres-wordmark.svg" alt="" width="194" height="28" />
+    </div>
+    <div class="veil__track" aria-hidden="true"><span id="veil-bar"></span></div>
+    <p class="mono veil__msg" id="veil-msg" role="status">Loading the film</p>
+  </div>
+</div>
+
+<header class="hdr">
+  <a class="brand" href="#seed" data-f="0" aria-label="Ortres, back to the first shot">
+    <img class="brand__mark" src="./assets/brand/ortres-mark.svg" alt="" width="28" height="28" />
+    <img class="brand__word" src="./assets/brand/ortres-wordmark.svg" alt="" width="153" height="22" />
+  </a>
+  <p class="mono hdr__tag">Agent orchestration harness</p>
+  <div class="hdr__right">
+    <button class="btn btn--small btn--ghost motion" id="motion" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"><i></i></span>Motion</button>
+    <button class="btn btn--small btn--ghost" type="button" data-tutorial><span class="tri" aria-hidden="true"></span>Tutorial</button>
+    <a class="btn btn--small btn--primary" data-download href="#" hidden>Download</a>
+  </div>
+</header>
+
+<!-- data-f: the film position each chapter link flies to -->
+<nav class="rail" id="rail" aria-label="Chapters" tabindex="-1">
+  <button type="button" data-f="0"><span>01 Seed</span><i></i></button>
+  <button type="button" data-f="1.25"><span>02 Flow</span><i></i></button>
+  <button type="button" data-f="2.27"><span>03 Grain</span><i></i></button>
+  <button type="button" data-f="3.55"><span>04 Tutorial</span><i></i></button>
+  <button type="button" data-f="4.22"><span>05 Night</span><i></i></button>
+</nav>
+
+<!-- one block of copy per shot. data-ch: the shot; data-a/b: where it shows, in the shot's own 0..1 -->
+<main id="film">
+  <section class="copy" id="seed" data-ch="0" data-a="-1" data-b="0.52" aria-labelledby="t-seed">
+    <p class="mono kicker">01 · Seed</p>
+    <h1 class="title" id="t-seed" tabindex="-1">Every system starts <em>from one root.</em></h1>
+    <p class="lede">Ortres is the orchestration harness for autonomous AI agents. It plans the work at the root, sends each step to the agent built for it, and brings every result home.</p>
+  </section>
+
+  <section class="copy" id="flow" data-ch="1" data-a="0.1" data-b="0.84" aria-labelledby="t-flow">
+    <p class="mono kicker">02 · Flow</p>
+    <h2 class="title" id="t-flow" tabindex="-1">Tasks climb. <em>Results come home.</em></h2>
+    <p class="lede">A goal enters at the root. Ortres splits it into steps and routes each one up the right branch: research, code, browser, data or ops. Results flow back down the same wood, checked on the way.</p>
+    <p class="mono try" id="agents-label">Send a task to an example agent</p>
+    <!-- the colours here are the no-JavaScript fallback; the script sets them from src/content.js -->
+    <div class="agents" role="group" aria-labelledby="agents-label">
+      <button class="agent" type="button" data-agent="0" style="--c:rgb(163,184,255)"><i aria-hidden="true"></i>Research</button>
+      <button class="agent" type="button" data-agent="1" style="--c:rgb(255,163,204)"><i aria-hidden="true"></i>Code</button>
+      <button class="agent" type="button" data-agent="2" style="--c:rgb(153,214,250)"><i aria-hidden="true"></i>Browser</button>
+      <button class="agent" type="button" data-agent="3" style="--c:rgb(247,209,163)"><i aria-hidden="true"></i>Data</button>
+      <button class="agent" type="button" data-agent="4" style="--c:rgb(209,168,255)"><i aria-hidden="true"></i>Ops</button>
+    </div>
+    <p class="mono try">Or pick a branch in the tree. Press and hold to speed up time.</p>
+  </section>
+
+  <section class="copy" id="grain" data-ch="2" data-a="0.2" data-b="0.84" aria-labelledby="t-grain">
+    <p class="mono kicker">03 · Grain</p>
+    <h2 class="title" id="t-grain" tabindex="-1">Five rings <em>in the wood.</em></h2>
+    <p class="lede">Look into the trunk and the harness shows: five layers every task passes through, from the core out. Pick a ring to see what it does.</p>
+    <p class="mono try">Example goal · Launch a pricing page</p>
+    <!-- data-ex: what the layer does with the example goal (shown in the label pinned into the ring) -->
+    <ol class="rings" aria-label="The five layers, from the core out">
+      <li><button type="button" aria-pressed="false" style="--c:#f3eeff" data-ex="Writes a plan you can check before anything runs: research prices, draft the copy, build the page, review it."><i aria-hidden="true"></i><b>Intent</b><span>Turns a goal into a plan you can read.</span></button></li>
+      <li><button type="button" aria-pressed="false" style="--c:#d9cbff" data-ex="Sends the price research to Research, the page build to Code and the final check to Browser."><i aria-hidden="true"></i><b>Routing</b><span>Sends each step to the agent built for it.</span></button></li>
+      <li><button type="button" aria-pressed="false" style="--c:#b9a7ff" data-ex="Hands every agent the brand guide and the current prices, so none of them starts from zero."><i aria-hidden="true"></i><b>Memory</b><span>Keeps context across tools, runs and days.</span></button></li>
+      <li><button type="button" aria-pressed="false" style="--c:#9a86ff" data-ex="Holds the release until a person signs off, and stops any agent that runs past its budget."><i aria-hidden="true"></i><b>Guardrails</b><span>Budgets, permissions and human sign-off.</span></button></li>
+      <li><button type="button" aria-pressed="false" style="--c:#7d73d9" data-ex="Records every step, call and cost, so the whole run can be replayed and checked."><i aria-hidden="true"></i><b>Observability</b><span>Traces every call, cost and result.</span></button></li>
+    </ol>
+  </section>
+
+  <section class="copy" id="tutorial" data-ch="3" data-a="0.3" data-b="0.88" aria-labelledby="t-tutorial">
+    <p class="mono kicker">04 · Tutorial</p>
+    <h2 class="title" id="t-tutorial" tabindex="-1">Learn Ortres <em>from the first root.</em></h2>
+    <p class="lede">A guided walkthrough of Ortres, from planting the first goal to agents at work.</p>
+    <div class="actions">
+      <button class="btn btn--primary" type="button" data-tutorial><span class="tri" aria-hidden="true"></span>Watch the tutorial</button>
+      <span class="mono meta" data-vid-meta>Video not added yet</span>
+    </div>
+  </section>
+
+  <section class="copy copy--top" id="night" data-ch="4" data-a="0.8" data-b="2" aria-labelledby="t-night">
+    <p class="mono kicker">05 · Night</p>
+    <h2 class="title" id="t-night" tabindex="-1">Grow your agents <em>from one root.</em></h2>
+    <p class="lede">Ortres plans, routes and checks the work of every agent you run. Download the app and plant your first goal.</p>
+    <div class="actions">
+      <a class="btn btn--primary" data-download href="#" hidden>Download</a>
+      <button class="btn btn--ghost" type="button" data-tutorial><span class="tri" aria-hidden="true"></span>Watch the tutorial</button>
+    </div>
+    <p class="mono note" id="download-others" hidden></p>
+    <p class="mono note" id="download-note">Downloads are not available yet.</p>
+  </section>
+</main>
+
+<p class="mono hint" id="hint" aria-hidden="true">Scroll to grow</p>
+
+<!-- the slate between shots (GSAP) -->
+<div class="card" id="card" aria-hidden="true">
+  <div class="card__inner">
+    <p class="mono card__num" id="card-num">Shot 02 / 05</p>
+    <p class="card__title" id="card-title">Flow</p>
+    <span class="card__rule" id="card-rule"></span>
+  </div>
+</div>
+
+<!-- shot 02: labels on the agent crowns (filled by src/ui/agents.js) -->
+<div class="tags" id="tags" aria-hidden="true"></div>
+<!-- shot 03: the label pinned into the lit ring of the cut (the list in the copy is the keyboard way in) -->
+<div class="ringtag" id="ringtag" aria-hidden="true">
+  <span class="ringtag__line" id="ringtag-line"></span>
+  <p class="ringtag__box" id="ringtag-box"><b class="mono" id="ringtag-name"></b><span id="ringtag-text"></span></p>
+</div>
+<p class="mono hud" aria-hidden="true"><span id="hud-tc">TC 00:00:00:00</span><span id="hud-tele"></span></p>
+<p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+<!-- shot 04: the tutorial screen rides the frame the leaves build (the copy holds the keyboard way in) -->
+<button class="tv" id="tv" type="button" tabindex="-1" aria-hidden="true">
+  <video class="tv__video" id="tv-video" muted loop playsinline preload="metadata"></video>
+  <span class="tv__ph">
+    <span class="tv__play"></span>
+    <span class="tv__label">Tutorial</span>
+    <span class="mono tv__sub" data-vid-meta>Video not added yet</span>
+  </span>
+</button>
+
+<!-- the full tutorial player -->
+<dialog class="lb" id="lb" aria-labelledby="lb-title">
+  <div class="lb__bar">
+    <p class="mono" id="lb-title">Tutorial · Ortres</p>
+    <button class="lb__close mono" id="lb-close" type="button">Close</button>
+  </div>
+  <div class="lb__screen">
+    <video id="lb-video" controls playsinline preload="metadata"></video>
+    <div class="lb__empty">
+      <p class="lb__big" id="lb-big">The tutorial video has not been added yet.</p>
+      <p class="mono lb__dev">Site owner: set TUTORIAL_VIDEO in src/config.js</p>
+      <label class="btn btn--ghost lb__file">Preview a video from this computer<input class="sr-only" type="file" accept="video/*" id="lb-file" /></label>
+    </div>
+  </div>
+</dialog>
+
+<!-- gives the page its scroll height (set from SHOTS in src/content.js) -->
+<div class="track" id="track" aria-hidden="true"></div>
+
+<footer class="credits">
+  <dl class="credits__roll">
+    <div><dt class="mono">A film in five shots</dt><dd>Seed · Flow · Grain · Tutorial · Night</dd></div>
+    <div><dt class="mono">Made of</dt><dd id="cr-made">Points of light, drawn live in your browser</dd></div>
+    <div><dt class="mono">The traveller</dt><dd id="cr-robot">A small robot made of light</dd></div>
+    <div><dt class="mono">The agents</dt><dd>Five examples of the work agents do. The tasks shown are illustrations, not live data.</dd></div>
+  </dl>
+  <div class="credits__end">
+    <p class="mono">© 2026 Ortres</p>
+    <button class="mono again" type="button" data-f="0">Watch again from the seed</button>
+  </div>
+</footer>
+
+<noscript>
+  <style>.veil,.hint,.hud,.rail,.track,.tv,.hdr__right{display:none!important}.copy{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;width:auto!important;max-width:40rem;margin:0 auto;padding:10vh var(--pad) 0}body.is-loading{overflow:auto;height:auto}</style>
+  <p class="noscript">This page is a short film drawn live in your browser. Turn on JavaScript to watch it. The text of each shot is below.</p>
+</noscript>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
