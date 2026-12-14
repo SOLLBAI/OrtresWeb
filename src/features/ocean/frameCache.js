@@ -11,10 +11,10 @@
 // other way (~0.7 s), like a jellyfish drifting between strokes. No seek, no fade, no jump: the eye finds no loop.
 // Neighbouring layers are blended by time, so it stays smooth at any speed. If the GPU cannot hold the cache at any
 // size, the clip falls back to the old-style loop.
-import { gl, PCX } from '../../gl/context.js';
-import { clamp } from '../../util.js';
-import { prog } from '../../gl/programs.js';
-import { VS, CAPTURE_FS } from '../../shaders/index.js';
+import { gl, PCX } from '../../services/webgl/context.js';
+import { clamp } from '../../utils/math.js';
+import { prog } from '../../services/webgl/programs.js';
+import { VS, CAPTURE_FS } from '../../services/webgl/shader.js';
 import { JELLY_VIDEO as C } from '../../config.js';
 import { tx, vidScale, grabGrid } from './video.js';
 

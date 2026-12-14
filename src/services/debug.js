@@ -1,16 +1,15 @@
 // ?debug → window.__ortres: render exact states into a contact sheet, time a frame, trace the fish school.
-import { gl, cv, PCX } from './gl/context.js';
-import { S } from './state.js';
-import { useProg, prog, programStatus } from './gl/programs.js';
-import { cliffTex } from './gl/textures.js';
-import { SCR, VIEWS, vOcean, vFoot, sizeCv, useView } from './views.js';
-import { T } from './scenes/intro.js';
-import { par } from './scenes/cliff.js';
-import { vid, lv, trk } from './scenes/ocean/video.js';
-import { torch, schoolTrace } from './scenes/ocean/school.js';
-import { initVideo } from './scenes/ocean/index.js';
+import { gl, cv, PCX } from './webgl/context.js';
+import { S } from '../state.js';
+import { useProg, prog, programStatus } from './webgl/programs.js';
+import { SCR, VIEWS, vOcean, vFoot, sizeCv, useView } from './webgl/views.js';
+import { T } from '../features/intro/scene.js';
+import { par, cliffScene } from '../features/cliff/scene.js';
+import { vid, lv, trk } from '../features/ocean/video.js';
+import { torch, schoolTrace } from '../features/ocean/school.js';
+import { oceanScene } from '../features/ocean/index.js';
 
-export function initDebug({ setupView, endIntro, playIntro, clock }) {
+export function initDebug({ setupView, endIntro, playIntro }) {
   // A state: {intro: t} · {ocean: school time, sty?, split?, ba?} · {hero: wave time, cam?: [x, y]}
   const pick = (it) => (it.intro !== undefined ? SCR : it.hero !== undefined ? vFoot : vOcean);
   const opt = (it) => ({ t: it.intro, ht: it.hero, st: it.ocean, sty: it.sty, split: it.split, ba: it.ba ?? 99, rt: it.rt });
@@ -62,14 +61,14 @@ export function initDebug({ setupView, endIntro, playIntro, clock }) {
       useView(vOcean);
       return schoolTrace(prog.u, t1, dt);
     },
-    vid: () => (initVideo(), vid.el),
+    vid: () => (oceanScene.start(), vid.el),
     end: () => endIntro(),
     intro: () => playIntro(),
     state: () => ({
-      introOn: S.introOn, paused: S.paused, heroT: +clock.waves.toFixed(2), schT: +clock.school.toFixed(2), cv: [cv.width, cv.height],
+      introOn: S.introOn, paused: S.paused, heroT: +cliffScene.t.toFixed(2), schT: +oceanScene.t.toFixed(2), cv: [cv.width, cv.height],
       progs: programStatus(), pcx: !!PCX,
       views: VIEWS.map((v) => ({ id: v.id, w: v.w, h: v.h, pw: v.pw, ph: v.ph, vis: v.vis, cell: +v.cell.toFixed(2) })),
-      heroTex: !!cliffTex.list, vidA: vid.a, trk: [trk.ok, +trk.x.toFixed(3), +trk.y.toFixed(3)], torch: +torch.a.toFixed(2),
+      heroTex: !!cliffScene.textures, vidA: vid.a, trk: [trk.ok, +trk.x.toFixed(3), +trk.y.toFixed(3)], torch: +torch.a.toFixed(2),
       lv: [+lv.B.toFixed(3), +lv.W.toFixed(3)], sun: S.SUN,
       vids: vid.el ? [[vid.el.readyState, +vid.el.currentTime.toFixed(2), vid.el.paused]] : undefined,
     }),

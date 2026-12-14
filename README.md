@@ -19,6 +19,7 @@ npm install
 npm run dev       # http://localhost:5173
 npm run build     # outputs dist/, deploy it to any static host
 npm run preview   # preview the build
+npm test          # run the tests
 ```
 
 ## Before going live

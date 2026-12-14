@@ -1,10 +1,10 @@
 // The jellyfish clip: streaming it, uploading frames to the GPU, auto-levels, and a virtual camera that keeps the
 // jellyfish framed. The clip plays only while its frame is actually drawn.
-import { gl, makeTexture } from '../../gl/context.js';
+import { gl, makeTexture } from '../../services/webgl/context.js';
 import { S } from '../../state.js';
-import { clamp, sstep } from '../../util.js';
+import { clamp, sstep } from '../../utils/math.js';
 import { JELLY_VIDEO as C } from '../../config.js';
-import { vOcean } from '../../views.js';
+import { vOcean } from '../../services/webgl/views.js';
 import { CF, cch, cchInit, cchPut, cchTick, cchStep, cchMap, cchGrid, cchFilled } from './frameCache.js';
 
 /** The clip element and its state: uploaded at least once, fade-in amount, last time its frame was drawn (ms). */

@@ -1,9 +1,9 @@
 // Pointer input for both scenes: footer parallax and ripples, and the hero's torch and startled fish.
-import { clamp } from './util.js';
-import { S } from './state.js';
-import { vOcean, vFoot } from './views.js';
-import { par, addRipple } from './scenes/cliff.js';
-import { schPtr, torch, vidUnblock } from './scenes/ocean/index.js';
+import { clamp } from '../utils/math.js';
+import { S } from '../state.js';
+import { vOcean, vFoot } from './webgl/views.js';
+import { par, addRipple } from '../features/cliff/scene.js';
+import { schPtr, torch, vidUnblock } from '../features/ocean/index.js';
 
 /** Pointer position relative to frame v, and whether it is inside. */
 function inView(v, e) {

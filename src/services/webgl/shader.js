@@ -1,11 +1,11 @@
 // One fragment shader for everything, assembled from its parts in this order. It is compiled three times with
 // uMode fixed (0 intro, 1 cliff, 2 ocean) so each program keeps only its own branch: compiling the whole thing
 // at once can take over a minute and hang the GPU on some machines.
-import header from './header.glsl?raw';
-import intro from './intro.glsl?raw';
-import cliff from './cliff.glsl?raw';
-import ocean from './ocean.glsl?raw';
-import style from './style.glsl?raw';
+import header from './shaders/header.glsl?raw';
+import intro from '../../features/intro/intro.glsl?raw';
+import cliff from '../../features/cliff/cliff.glsl?raw';
+import ocean from '../../features/ocean/ocean.glsl?raw';
+import style from './shaders/style.glsl?raw';
 
 export const FS = header + intro + cliff + ocean + style;
 

@@ -6,9 +6,9 @@
 // fish, its own glow (from the clip) and the pointer torch; against the bright jellyfish they turn into dark shapes
 // with bright rims. Coordinates: x, y = screen px on the jellyfish's plane, origin at its centre; z = depth (px,
 // negative = nearer).
-import { gl } from '../../gl/context.js';
+import { gl } from '../../services/webgl/context.js';
 import { S } from '../../state.js';
-import { clamp, sstep } from '../../util.js';
+import { clamp, sstep } from '../../utils/math.js';
 import { JELLY_VIDEO } from '../../config.js';
 import { fit, trk, vidScale } from './video.js';
 

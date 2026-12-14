@@ -19,6 +19,7 @@ npm install
 npm run dev       # http://localhost:5173
 npm run build     # xuất ra dist/, đưa lên bất kỳ host tĩnh nào
 npm run preview   # xem thử bản đã build
+npm test          # chạy test
 ```
 
 ## Trước khi đưa lên mạng

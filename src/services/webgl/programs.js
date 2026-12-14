@@ -1,8 +1,8 @@
 // The three builds of the page shader (0 intro, 1 cliff, 2 ocean) and the one in use.
 import { gl, PCX } from './context.js';
-import { VS, FS } from '../shaders/index.js';
+import { VS, FS } from './shader.js';
 import { GLYPHS } from './textures.js';
-import { noGL } from '../ui/intro.js';
+import { noGL } from '../../components/IntroOverlay.js';
 
 /** Texture units the shader samplers read from. */
 const UNITS = { uFg: 0, uM1: 1, uM2: 2, uM3: 3, uVid: 4, uGly: 5, uVidP: 7, uVidF: 8, uVidA: 9 };

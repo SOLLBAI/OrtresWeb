@@ -4,7 +4,7 @@ Chuẩn bị ảnh nền cho hero "ảnh sống" (chạy 1 lần, hoặc khi đ�
     python tools/prep_hero.py [thư_mục_xem_thử]
 
 Đầu vào : tools/src/ref_cliff.webp   ảnh mẫu (có lưới chấm in sẵn)
-Đầu ra  : public/assets/img/   (trang chỉ dùng hero_fg + hero_m1..3; hero_lo / hero_hi không dùng)
+Đầu ra  : src/assets/images/   (trang chỉ dùng hero_fg + hero_m1..3; hero_lo / hero_hi không dùng)
           hero_fg.jpg   ảnh sạch đã lọc lưới chấm  -> lớp trước (vách + người)
           hero_lo.jpg   lớp sau (đã lấp chỗ vách/người), làm mờ theo phối cảnh
           hero_hi.jpg   chi tiết lớp sau  = lớp sau - bản mờ + 0.5  (phần này "chạy" như video)
@@ -24,7 +24,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'tools' / 'src' / 'ref_cliff.webp'
-OUT = ROOT / 'public' / 'assets' / 'img'
+OUT = ROOT / 'src' / 'assets' / 'images'
 DBG = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
 HOR = 381.5                     # đường chân trời (y)

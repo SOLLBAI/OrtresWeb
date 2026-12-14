@@ -5,21 +5,28 @@ máy yếu.
 
 ## Tổ chức
 
-- **Một file, một việc.** Mỗi cảnh một file (hoặc một thư mục nếu lớn như `scenes/ocean/`), mỗi phần giao diện một
-  file trong `ui/`, mỗi phần trang một file CSS. File dài quá ~400 dòng thì tách.
-- **Không biến toàn cục.** Trạng thái dùng chung giữa nhiều module nằm trong `S` (`src/state.js`). Trạng thái chỉ
+- **Một file, một việc.** Mỗi cảnh một thư mục trong `features/` (code và shader của nó), mỗi phần trang một
+  component trong `components/` và một file CSS. File dài quá ~400 dòng thì tách.
+- **Không biến toàn cục.** Trạng thái dùng chung giữa nhiều module nằm trong `S` (`src/state.js`). Đọc `S` ở đâu
+  cũng được, nhưng chỉ đổi qua các hàm `set…` trong `state.js` (bản dev báo lỗi nếu gán thẳng). Trạng thái chỉ
   một module dùng thì để trong module đó. Muốn module khác đọc/ghi được thì xuất ra một object (ví dụ `cch`, `trk`),
   không xuất biến `let` (module khác không gán lại được).
-- **Module chạm GPU không làm gì lúc import.** Tạo texture, dịch shader… đặt trong hàm `init*()` để `main.js` gọi
+- **Module chạm GPU không làm gì lúc import.** Tạo texture, dịch shader… đặt trong hàm `init*()` (hoặc `init()` của cảnh) để `App.js` gọi
   sau khi chắc chắn có WebGL2.
+- **Component không đụng DOM lúc import**, và chỉ import những file cũng như vậy (`utils/`, `state.js`, `config.js`):
+  `vite.config.js` chạy chúng trong Node để tạo HTML.
+- **Cảnh theo một hình dạng chung** (`mode`, `update`, `uniforms`, `init?`, xem `services/webgl/renderer.js`). Đồng hồ và tài nguyên
+  của cảnh nằm trong object cảnh, không để ở vòng lặp.
+- **`App.js` điều phối, không vẽ.** Code vẽ thuộc về `features/`, code DOM thuộc về `components/`, phần dùng chung
+  (WebGL, con trỏ) thuộc về `services/`.
 - **Một nơi cho mỗi loại dữ liệu:**
-  - chữ người đọc → `index.html` (trang vẫn đọc được khi không có WebGL);
+  - chữ người đọc → `src/components/` (thành HTML tĩnh lúc build, đọc được khi không có WebGL);
   - cài đặt chủ trang → `src/config.js`;
   - màu và font giao diện → `src/styles/tokens.css`; màu cảnh → shader (`style.glsl`).
 
 ## Shader
 
-- Shader chính là chuỗi ráp từ các file `.glsl` theo thứ tự trong `src/shaders/index.js`. Thứ tự này là một phần của
+- Shader chính là chuỗi ráp từ các file `.glsl` theo thứ tự trong `src/services/webgl/shader.js`. Thứ tự này là một phần của
   code: hàm phải được khai báo trước khi dùng.
 - Mọi phần riêng của một cảnh phải nằm trong nhánh `uMode` của cảnh đó, để bản dịch của cảnh khác bỏ được nó.
 - Giữ mẹo `uZ`: vòng lặp chạy tới `N + uZ` (`uZ` luôn bằng 0). Nhờ vậy trình dịch HLSL trên Windows không trải vòng lặp
@@ -46,7 +53,7 @@ Shader nặng, và mỗi điểm ảnh tốn nhiều phép tính. Giữ trang m�
 - Không có WebGL2 thì trang vẫn phải đọc và tải được (`.nogl`).
 - Kiểm tra cả màn hình dọc (≤ 700 px hoặc máy tính bảng dựng đứng: cảnh ở trên, chữ ở dưới) và màn laptop thấp
   (≤ 720 px chiều cao).
-- Chữ ở footer không được đè lên người hay mặt trời: `footSpace()` trong `scenes/cliff.js` tự lo. Đổi chữ ở footer xong
+- Chữ ở footer không được đè lên người hay mặt trời: `footSpace()` trong `features/cliff/scene.js` tự lo. Đổi chữ ở footer xong
   thì xem lại ở vài cỡ màn hình.
 
 ## Comment
@@ -57,7 +64,7 @@ Shader nặng, và mỗi điểm ảnh tốn nhiều phép tính. Giữ trang m�
 
 ## Kiểm tra trước khi xong
 
-1. `npm run build` không lỗi.
+1. `npm test` và `npm run build` không lỗi.
 2. `npm run dev`: xem hết intro, cuộn tới footer, rê chuột lên cảnh sứa và mặt biển.
 3. Thử màn hình điện thoại (DevTools, 375 px).
 4. Console không có lỗi.

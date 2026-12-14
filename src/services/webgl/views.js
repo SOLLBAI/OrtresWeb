@@ -1,11 +1,12 @@
 // The frames WebGL draws into: the whole screen during the intro (SCR), and on the page the jellyfish hero (vOcean)
 // and the cliff footer (vFoot). Page frames are drawn into the bottom-left of the hidden #c and copied at once into
 // their own 2D canvas, so they scroll with the page without lagging a frame. Frames out of view are not drawn.
-import { $, clamp } from './util.js';
-import { S } from './state.js';
-import { gl, cv } from './gl/context.js';
-import { prog } from './gl/programs.js';
-import { footSpace, fitCliff, placeSun } from './scenes/cliff.js';
+import { $ } from '../../utils/dom.js';
+import { clamp } from '../../utils/math.js';
+import { S, setView, setOceanSide } from '../../state.js';
+import { gl, cv } from './context.js';
+import { prog } from './programs.js';
+import { footSpace, fitCliff, placeSun } from '../../features/cliff/scene.js';
 
 export const SCR = { w: 1, h: 1, pw: 1, ph: 1, dpr: 1, cell: 5, fit: [1, 0, 0], sun: null };
 
@@ -40,7 +41,7 @@ function sizeView(v) {
   if (v.c.width !== v.pw || v.c.height !== v.ph) { v.c.width = v.pw; v.c.height = v.ph; }
   if (v.g) { v.g.width = Math.ceil(w / 4); v.g.height = Math.ceil(h / 4); }
   v.cell = cellFor();
-  if (v === vOcean) S.ocSide = getComputedStyle(v.el).position === 'absolute';
+  if (v === vOcean) setOceanSide(getComputedStyle(v.el).position === 'absolute');
   if (v.kind === 'cliff') { v.fit = fitCliff(w, h); v.sun = placeSun(v); }
 }
 
@@ -74,8 +75,7 @@ export function watchViews() {
 
 /** Makes `v` the frame of the next draw: shared size state, viewport and the size uniforms. */
 export function useView(v) {
-  S.W = v.w; S.H = v.h; S.DPR = v.dpr; S.CELL = v.cell; S.FIT = v.fit;
-  if (v.sun) S.SUN = v.sun;
+  setView(v);
   gl.viewport(0, 0, v.pw, v.ph);
   const u = prog.u;
   gl.uniform2f(u.uRes, S.W, S.H); gl.uniform1f(u.uDpr, S.DPR); gl.uniform1f(u.uCell, S.CELL);

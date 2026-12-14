@@ -1,10 +1,15 @@
 // The footer's cliff scene: a person on a cliff at sunset over a rough sea (real waves, breakers and spray, parallax
-// with the mouse, ripples where you touch the water). The scene is in src/shaders/cliff.glsl; this file fits the
+// with the mouse, ripples where you touch the water). The look is in cliff.glsl; this file fits the
 // image into the footer, keeps the footer text off the person and the sun, and feeds the per-frame uniforms.
-import { gl } from '../gl/context.js';
-import { S } from '../state.js';
-import { clamp, sstep, rtNow } from '../util.js';
-import { vFoot } from '../views.js';
+import { S, setSun } from '../../state.js';
+import { clamp, sstep } from '../../utils/math.js';
+import { rtNow } from '../../utils/time.js';
+import { vFoot } from '../../services/webgl/views.js';
+import { gl, makeTexture } from '../../services/webgl/context.js';
+import fgUrl from '../../assets/images/hero_fg.jpg';
+import m1Url from '../../assets/images/hero_m1.png';
+import m2Url from '../../assets/images/hero_m2.png';
+import m3Url from '../../assets/images/hero_m3.png';
 
 /** Source image geometry (px of the 1344×756 image): horizon, focal length, centre, parallax depth and strength. */
 export const IMG = { w: 1344, h: 756, hor: 381.5, foc: 1430, cx: 672, pd: 0.107, kp: 112 };
@@ -70,7 +75,7 @@ export function fitCliff(w, h) {
 // The setting sun sits ~1/4 of its radius below the horizon. It takes the first free spot along the horizon (clear of
 // the footer text), preferring the space in front of the person, who looks left into the light.
 const SUN_R = 30, SUN_Y = IMG.hor - 0.5 * 0.88 * SUN_R, SUN_X = [760, 700, 640, 790, 820, 580, 1080];
-S.SUN = [SUN_X[0], SUN_Y];
+setSun([SUN_X[0], SUN_Y]);
 
 /** Image at (s, ox, oy) in a frame w wide → [sun x (image px), still blocked: on text, or above the © rule]. */
 function sunPick(s, ox, oy, w) {
@@ -99,7 +104,7 @@ export function addRipple(x, y, strong) {
 }
 
 /** Uniforms for wave time `ht` and reveal `rv` (0 white → 1 clear; the camera eases back while it clears). */
-export function cliffUniforms(u, ht, rv) {
+function cliffUniforms(u, ht, rv) {
   const { W, H, FIT, SUN } = S;
   gl.uniform3f(u.uFit, FIT[0], FIT[1], FIT[2]);
   const z = 1 + 0.07 * Math.pow(1 - rv, 2);
@@ -119,3 +124,35 @@ export function cliffUniforms(u, ht, rv) {
   gl.uniform1f(u.uFlat, Math.pow(1 - rv, 4));
   gl.uniform1f(u.uGap, 0.2); gl.uniform1f(u.uGrain, S.paused ? 0 : 0.05); gl.uniform1f(u.uInk, 0);
 }
+
+/** The images: clean foreground, then three data masks (see tools/prep_hero.py). Texture unit = index. */
+const IMAGES = [fgUrl, m1Url, m2Url, m3Url];
+
+function loadImages() {
+  const load = (src) => new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im); im.onerror = () => reject(src); im.src = src;
+  });
+  Promise.all(IMAGES.map(load)).then((ims) => {
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);   // the masks are data, not colour
+    cliffScene.textures = ims.map((im, i) => makeTexture(i, im));
+  }).catch((e) => console.error('Could not load the footer images:', e));
+}
+
+/** The footer scene (scene shape: src/services/webgl/renderer.js). `t` is the wave clock (s); `o.ht` overrides it. */
+export const cliffScene = {
+  mode: 1,
+  t: 2,
+  textures: null,                                          // the images on units 0-3, once loaded
+  init() { loadImages(); },
+  update(dt, running) {
+    par.x += (par.tx - par.x) * 0.06; par.y += (par.ty - par.y) * 0.06;
+    if (running) this.t += dt;
+  },
+  uniforms(u, o) {
+    if (!this.textures) return false;                      // images still loading
+    this.textures.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+    cliffUniforms(u, o.ht ?? this.t, 1);
+    return true;
+  },
+};

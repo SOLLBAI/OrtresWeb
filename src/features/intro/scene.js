@@ -1,9 +1,9 @@
 // The intro, ray-traced in the shader: a water drop falls (slow motion, ~37x), the camera tilts to follow it, it hits
 // the surface, a jet rises and a droplet falls back, ripples spread, then everything floods white and the page shows.
-// This file is the physics and camera per frame; the look is in src/shaders/intro.glsl. Units: cm.
-import { gl } from '../gl/context.js';
-import { S } from '../state.js';
-import { clamp, ease, sstep } from '../util.js';
+// This file is the physics and camera per frame; the look is in intro.glsl. Units: cm.
+import { gl } from '../../services/webgl/context.js';
+import { S } from '../../state.js';
+import { clamp, ease, sstep } from '../../utils/math.js';
 
 /** Already falling at 1 cm/s from 9.6 cm, slowed ~37x; the camera stands 9 cm from the fall line. */
 const DROP = { y0: 9.6, v0: 1, g: 0.7, r: 0.36, D: 9 };
@@ -37,7 +37,7 @@ const CAM = (() => {
 })();
 
 /** Camera and physics uniforms for intro time `t` (s). */
-export function introUniforms(u, t) {
+function introUniforms(u, t) {
   const { W, H } = S;
   const falling = t < T.hit, tf = Math.min(t, T.hit);
   // After impact the drop keeps going ~0.2 s until fully under (the surface hides the part below it).
@@ -78,3 +78,10 @@ export function introUniforms(u, t) {
   gl.uniform1f(u.uFlat, t >= T.white ? 1 : Math.pow(wp, 5));
   gl.uniform1f(u.uGap, 0.1); gl.uniform1f(u.uGrain, 0); gl.uniform1f(u.uInk, 1); gl.uniform1f(u.uT, t);
 }
+
+/** The intro scene (scene shape: src/services/webgl/renderer.js). `o.t` is the intro time (s). */
+export const introScene = {
+  mode: 0,
+  update() {},
+  uniforms(u, o) { introUniforms(u, o.t ?? 0); return true; },
+};

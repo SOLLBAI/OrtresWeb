@@ -1,6 +1,6 @@
 // The single WebGL2 context. The intro draws into #c full screen; on the page every visible frame is drawn into a
 // corner of the (hidden) #c and copied into its own 2D canvas (see views.js).
-import { $ } from '../util.js';
+import { $ } from '../../utils/dom.js';
 
 export const cv = $('c');
 export const gl = cv.getContext('webgl2', {
