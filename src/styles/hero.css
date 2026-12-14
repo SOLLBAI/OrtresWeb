@@ -1,0 +1,31 @@
+/* First section: the jellyfish scene fills the width, the copy sits bottom-left over a dark gradient. */
+.hero{position:relative;overflow:hidden;background:#000}
+.hero>.view{position:absolute;inset:0}
+.hero>.view::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+
+  background:linear-gradient(90deg,rgba(7,6,11,.8) 0,rgba(7,6,11,.55) calc(max(0px,50% - 590px) + 420px),rgba(7,6,11,.28) calc(max(0px,50% - 590px) + 640px),rgba(7,6,11,0) calc(max(0px,50% - 590px) + 820px)),linear-gradient(0deg,rgba(7,6,11,.65) 0,rgba(7,6,11,0) 26%)}
+.hfr{z-index:2;display:flex;flex-direction:column;min-height:calc(100vh - 61px);min-height:calc(100svh - 61px)}
+.hmeta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px 0 40px}
+.hl{margin-top:auto;padding:48px 40px 40px;max-width:680px}
+.hl h1{margin:0 0 22px;font:300 clamp(40px,4.6vw,68px)/1.03 var(--sans);letter-spacing:-.028em;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+#tw::after{content:"";display:inline-block;width:.055em;height:.8em;margin-left:.08em;background:var(--ac);vertical-align:-.05em;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin:0 0 30px;max-width:31em;color:#c9c4da;font-size:16px;line-height:1.6;text-shadow:0 1px 18px rgba(0,0,0,.7)}
+.hl>*,.hmeta,.badges{transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+html.intro .hl>*,html.intro .hmeta,html.intro .badges{opacity:0;transform:translateY(12px)}
+.hl>:nth-child(2){transition-delay:.1s}.hl>:nth-child(3){transition-delay:.2s}.hl>:nth-child(4){transition-delay:.3s}
+.badges{transition-delay:.4s}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);background:rgba(7,6,11,.62);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.badges span{padding:15px 16px 15px 20px;font:500 10.5px/1.45 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--mu)}
+.badges .sq{margin-right:8px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;background:rgba(7,6,11,.5);border:1px solid var(--ln2);color:var(--tx);
+  font:500 11px/1 var(--mono);letter-spacing:.14em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.live:hover{border-color:var(--ac)}
+.live i{width:7px;height:7px;background:var(--ac);box-shadow:0 0 8px var(--ac);animation:pulse 1.6s ease-in-out infinite}
+.live.off{color:var(--mu)}
+.live.off i{background:none;box-shadow:inset 0 0 0 1px var(--mu);animation:none}
+@keyframes pulse{50%{opacity:.35}}
+.hero{cursor:crosshair}
+.hero .hl>*,.hero .hmeta>*,.hero .badges{cursor:auto}
+.hero a,.hero button{cursor:pointer}

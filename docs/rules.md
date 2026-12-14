@@ -1,72 +1,64 @@
 # Quy tắc viết code
 
-Mục tiêu: người sau đọc một file là hiểu file đó làm gì, sửa một thứ không làm vỡ thứ khác,
-và trang vẫn mượt trên máy yếu.
+Mục tiêu: người sau đọc một file là hiểu file đó làm gì, sửa một chỗ không làm vỡ chỗ khác, và trang vẫn mượt trên
+máy yếu.
 
 ## Tổ chức
 
-- **Một file, một việc.** Mỗi vật thể 3D một file trong `src/film/layers/`, mỗi phần giao diện một file
-  trong `src/ui/`, mỗi phần CSS một file trong `src/styles/`. File dài quá ~400 dòng thì tách.
-- **Phụ thuộc đi một chiều:** `ui/` → `film/` → `engine/`. `engine/` không biết câu chuyện,
-  `film/` không chạm DOM, chỉ `ui/` và `main.js` đọc/ghi DOM.
-- **Module UI là factory:** `createX(app, deps)` trả về `{ update(), … }`. Nhận phụ thuộc qua tham số,
-  không import lẫn nhau theo vòng. `main.js` là nơi duy nhất nối chúng lại.
-- **Không biến toàn cục.** Trạng thái chung nằm trong `app` (ở `main.js`). `window.__ortres` chỉ dành
-  cho kiểm tra.
+- **Một file, một việc.** Mỗi cảnh một file (hoặc một thư mục nếu lớn như `scenes/ocean/`), mỗi phần giao diện một
+  file trong `ui/`, mỗi phần trang một file CSS. File dài quá ~400 dòng thì tách.
+- **Không biến toàn cục.** Trạng thái dùng chung giữa nhiều module nằm trong `S` (`src/state.js`). Trạng thái chỉ
+  một module dùng thì để trong module đó. Muốn module khác đọc/ghi được thì xuất ra một object (ví dụ `cch`, `trk`),
+  không xuất biến `let` (module khác không gán lại được).
+- **Module chạm GPU không làm gì lúc import.** Tạo texture, dịch shader… đặt trong hàm `init*()` để `main.js` gọi
+  sau khi chắc chắn có WebGL2.
 - **Một nơi cho mỗi loại dữ liệu:**
-  - chữ người đọc → `index.html` (để trang vẫn đọc được khi tắt JavaScript);
-  - nội dung code cần (cảnh, agent, lớp) → `src/content.js`;
+  - chữ người đọc → `index.html` (trang vẫn đọc được khi không có WebGL);
   - cài đặt chủ trang → `src/config.js`;
-  - màu phim → `src/film/palette.js`; màu giao diện → `src/styles/tokens.css`;
-  - số đo hình học dùng chung → `src/film/constants.js`.
-  Không viết cứng một màu hay một con số ở hai nơi.
+  - màu và font giao diện → `src/styles/tokens.css`; màu cảnh → shader (`style.glsl`).
 
-## Phim chạy theo `F`
+## Shader
 
-- Mọi thứ nhìn thấy phải là **hàm của `F`** (và của `app.tIntro` cho đoạn mở đầu). Cuộn ngược phải ra
-  đúng hình như lúc cuộn xuôi. Không lưu "đã xem cảnh này rồi".
-- Bật/tắt hiệu ứng bằng `smooth()` / `band()` trên `F`, không dùng `if` nhảy cứng (gây giật hình).
-- Chuyển động tự chạy (gió, đĩa xoay, camera trôi) phải dừng hẳn ở chế độ êm (`calm`).
-- Số ngẫu nhiên trong thế giới 3D dùng `rng(seed)` để mọi lần mở trang ra cùng một hình.
-  Đổi thứ tự các lần gọi `R()` là đổi hình: chỉ làm khi cố ý.
+- Shader chính là chuỗi ráp từ các file `.glsl` theo thứ tự trong `src/shaders/index.js`. Thứ tự này là một phần của
+  code: hàm phải được khai báo trước khi dùng.
+- Mọi phần riêng của một cảnh phải nằm trong nhánh `uMode` của cảnh đó, để bản dịch của cảnh khác bỏ được nó.
+- Giữ mẹo `uZ`: vòng lặp chạy tới `N + uZ` (`uZ` luôn bằng 0). Nhờ vậy trình dịch HLSL trên Windows không trải vòng lặp
+  ra, và cảnh vách đá dịch mất 7 s thay vì 92 s.
+- Uniform không còn dùng thì đổi thành `const` (như `uFish`): trình dịch tự bỏ phần code liên quan.
+- Đổi shader xong thì so lại bằng `__ortres.sheet` (xem `structure.md`), trước và sau phải ra ảnh giống nhau, trừ khi
+  bạn cố ý đổi hình.
 
 ## Hiệu năng
 
-Trang vẽ ~200k điểm mỗi khung hình. Giữ nó mượt:
+Shader nặng, và mỗi điểm ảnh tốn nhiều phép tính. Giữ trang mượt:
 
-- **Không cấp phát trong vòng lặp khung hình**: dùng lại `Vector3`, object tạm (`this.tmp`, `_s`, …).
-- **Đọc DOM trước, ghi sau** trong cùng một khung hình (đo `offsetWidth` hết rồi mới đặt `transform`),
-  để trình duyệt chỉ tính layout một lần.
-- **Không ghi DOM khi giá trị không đổi**: so với giá trị cũ trước khi ghi (xem `setOpacity`).
-- Di chuyển phần tử bằng `transform`, không bằng `left/top` (trừ màn hình video bám theo khung lá).
-- Không thêm animation CSS chạy liên tục.
-- Việc nặng (sinh cây, biên dịch shader) làm sau màn hình tải, không làm giữa lúc cuộn.
-
-## Shader (TSL)
-
-- Viết bằng node TSL của three.js (`three/tsl`), không viết chuỗi GLSL.
-- Mỗi `uniform` có tên ngắn gọn và được khai báo một chỗ: `World.init()` (`this.u`). Layer nhận `U`
-  và chỉ đọc. Chỉ `World.update*()` ghi giá trị uniform.
-- `Loop` phải nằm trong `Fn(() => …)()`; đặt ngoài `Fn`, three bỏ qua vòng lặp mà không báo lỗi.
-- Màu trong shader là hệ số tuyến tính: lớn hơn 1 là ánh sáng sẽ được bloom bắt lấy.
+- Không vẽ khung đã khuất (`IntersectionObserver` trong `views.js` lo việc này).
+- Giới hạn số điểm ảnh của mỗi khung (`dprFor`). Đừng nâng giới hạn này nếu chưa đo bằng `__ortres.bench`.
+- Video chỉ chạy khi khung của nó đang được vẽ, tab đang hiện và người xem không bấm tạm dừng.
+- Không cấp phát trong vòng lặp khung hình: dùng lại mảng (`Float32Array`) và object có sẵn.
+- Đọc DOM (`getBoundingClientRect`) chỉ khi đổi cỡ (`resize`), không đọc mỗi khung hình.
+- Không thêm animation CSS chạy liên tục, trừ mấy chỗ nhỏ đã có (con trỏ nhấp nháy, chấm LIVE).
 
 ## Giao diện
 
-- Mọi nút bấm phải dùng được bằng bàn phím; mọi thứ chỉ có trong hình 3D phải có đường vào bằng
-  DOM (danh sách agent, danh sách vòng, nút Tutorial).
-- Thay đổi quan trọng báo cho trình đọc màn hình qua `announce()`.
-- Kiểm tra cả màn hình hẹp (≤ 760 px: chữ nằm dưới đáy, ảnh nằm trên) và chế độ êm.
-- Không giả dữ liệu thật: số liệu và việc của agent là ví dụ, và trang nói rõ như vậy.
+- Mọi nút dùng được bằng bàn phím. Tab hệ điều hành theo chuẩn tablist: phím ← → để chuyển.
+- Canvas có `role="img"` và `aria-label` mô tả cảnh; canvas chỉ để trang trí thì để `aria-hidden`.
+- Không có WebGL2 thì trang vẫn phải đọc và tải được (`.nogl`).
+- Kiểm tra cả màn hình dọc (≤ 700 px hoặc máy tính bảng dựng đứng: cảnh ở trên, chữ ở dưới) và màn laptop thấp
+  (≤ 720 px chiều cao).
+- Chữ ở footer không được đè lên người hay mặt trời: `footSpace()` trong `scenes/cliff.js` tự lo. Đổi chữ ở footer xong
+  thì xem lại ở vài cỡ màn hình.
 
 ## Comment
 
 - Comment giải thích **vì sao**, không kể lại code làm gì.
-- Đầu mỗi file một đoạn ngắn: file này là gì, nằm ở đâu trong phim.
-- Viết comment bằng tiếng Anh cho thống nhất với code; tài liệu trong `docs/` viết tiếng Việt.
+- Đầu mỗi file có một đoạn ngắn nói file đó là gì.
+- Comment trong code viết tiếng Anh; tài liệu trong `docs/` viết tiếng Việt.
 
 ## Kiểm tra trước khi xong
 
 1. `npm run build` không lỗi.
-2. `npm run dev`, cuộn hết 5 cảnh rồi cuộn ngược về đầu.
-3. Bật/tắt Motion; thử màn hình điện thoại (DevTools, 375 px).
+2. `npm run dev`: xem hết intro, cuộn tới footer, rê chuột lên cảnh sứa và mặt biển.
+3. Thử màn hình điện thoại (DevTools, 375 px).
 4. Console không có lỗi.
+5. Nếu có đổi shader hay cách vẽ: so bằng `__ortres.sheet`.

@@ -1,0 +1,11 @@
+/* Sticky top bar. */
+.top{position:sticky;top:0;z-index:30;background:rgba(7,6,11,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:stretch;height:60px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 22px;color:var(--tx);text-decoration:none}
+.brand b{font:600 13px/1 var(--sans);letter-spacing:.34em}
+.brand .tagx{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--mu)}
+.mark{width:15px;height:15px;color:var(--ac);flex:none}
+.links{display:flex;margin-left:auto}
+.links a{display:flex;align-items:center;padding:0 22px;font-size:14px;color:#cdc8de;text-decoration:none;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(185,167,255,.05)}
+.act{display:flex;align-items:center;padding:0 12px}

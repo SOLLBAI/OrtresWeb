@@ -1,0 +1,42 @@
+/* Breakpoints, kept together and in this order: later rules override earlier ones. */
+@media (max-width:980px){
+  .hmeta{padding:18px 22px 0 24px}
+  .hl{max-width:none;padding:40px 24px 34px}
+  .fgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px;padding:56px 22px 44px}
+  .fbrand{grid-column:1/-1}
+}
+
+@media (max-width:700px),(max-width:1100px) and (orientation:portrait){
+  .hero{background:var(--bg)}
+  .hero>.view{position:relative;height:64vh;height:64svh}
+  .hero>.view::after{background:linear-gradient(0deg,var(--bg) 0,rgba(7,6,11,.55) 20%,rgba(7,6,11,0) 44%)}
+  .hfr{position:static;min-height:0}
+  .hmeta{position:absolute;top:0;left:0;right:0;z-index:2}
+  .hl{position:relative;z-index:2;margin-top:-104px}
+  .badges{position:relative;z-index:2}
+}
+@media (max-width:700px){
+  .links,.brand .tagx{display:none}
+  .act{margin-left:auto}
+  .brand{padding:0 16px}
+  .hmeta{padding:14px 16px 0 18px}
+  .hmeta .lbl{font-size:10px;letter-spacing:.1em}
+  .hl{padding:0 18px 32px}
+  .hl h1{font-size:clamp(34px,10.4vw,46px)}
+  .badges{grid-template-columns:1fr}
+  .badges span{border-bottom:1px solid var(--ln)}
+  .badges span:last-child{border-bottom:0}
+  .cmd code{white-space:normal;word-break:break-all;font-size:12px}
+  .how h2{padding:34px 18px 30px}
+  .steps{grid-template-columns:1fr}
+  .steps article{border-bottom:1px solid var(--ln)}
+  .steps article:last-child{border-bottom:0}
+  .fcta{padding:56px 18px 44px}
+  .fgrid{gap:40px 20px;padding:44px 18px 36px}
+  .fmeta{margin:0 18px;padding:16px 0;font-size:13.5px}
+  .fhint{display:none}
+}
+@media (max-width:520px){
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live i{animation:none}}

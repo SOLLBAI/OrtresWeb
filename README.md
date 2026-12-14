@@ -2,11 +2,11 @@
 
 Trang giới thiệu và tải ứng dụng **Ortres**.
 
-Đây chỉ là một trang web tĩnh: một "bộ phim" 3D ngắn chạy theo thanh cuộn (5 cảnh: Seed, Flow, Grain,
-Tutorial, Night) kể Ortres là gì, rồi kết thúc bằng nút **Download**. Không có backend, không có tài
-khoản, không có dữ liệu thật.
+Đây chỉ là một trang web tĩnh, chưa có gì khác: phần giới thiệu và chỗ tải ứng dụng. Mở trang là một đoạn intro giọt
+nước. Đầu trang là con sứa phát sáng giữa đàn cá. Dưới đó là lệnh cài và nút tải cho Windows, macOS, Linux. Footer là
+cảnh vách đá lúc hoàng hôn. Toàn bộ vẽ bằng WebGL2 theo kiểu chấm halftone.
 
-Dựng bằng Vite, three.js (WebGPU, tự lùi về WebGL2), GSAP và Lenis.
+Không có backend, không có tài khoản, không thu thập dữ liệu.
 
 ## Chạy
 
@@ -23,11 +23,11 @@ npm run preview   # xem thử bản đã build
 
 Sửa `src/config.js`:
 
-- `DOWNLOADS`: link tải cho Windows / macOS / Linux. Chưa có link nào thì nút Download ẩn đi và trang
-  ghi "Downloads are not available yet."
-- `TUTORIAL_VIDEO`: video hướng dẫn (để file trong `public/assets/` hoặc dùng link ngoài).
+- `DOWNLOADS`: lệnh cài và link tải thật cho từng hệ điều hành. Hiện là chỗ giữ tạm (`ortres.example`), nút tải
+  chưa dẫn đi đâu.
+- `JELLY_VIDEO`: video sứa đang phát thẳng từ Pexels. Nên tải một bản về `public/assets/` rồi trỏ `src` vào đó.
 
 ## Tài liệu
 
-- [docs/structure.md](docs/structure.md): cấu trúc thư mục, luồng chạy, muốn sửa gì thì sửa ở đâu
+- [docs/structure.md](docs/structure.md): cấu trúc thư mục, trang chạy thế nào, muốn sửa gì thì sửa ở đâu
 - [docs/rules.md](docs/rules.md): quy tắc viết code cho dự án

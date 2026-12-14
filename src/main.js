@@ -1,202 +1,142 @@
-// Entry point: builds the film behind the loading screen, then runs one loop that turns the scroll
-// position into a film position F (0..5) and draws the frame and the page around it.
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource/inter-tight/latin-400.css';
-import '@fontsource/inter-tight/latin-500.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
+// Ortres landing page. One WebGL2 context draws three things as halftone dots:
+//   intro   a water drop falls, splashes and floods the screen white, then the page shows (scenes/intro.js)
+//   hero    a glowing jellyfish (streamed clip) with a school of fish and a pointer torch (scenes/ocean/)
+//   footer  a person on a cliff at sunset over a rough sea (scenes/cliff.js)
+// The DOM page (copy, download, links) sits on top; see docs/structure.md.
+import '@fontsource/inter-tight/300.css';
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/inter-tight/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import './styles/index.css';
-import { Stage } from './engine/stage.js';
-import { Input } from './engine/input.js';
-import { createAdaptiveQuality } from './engine/adaptiveQuality.js';
-import { smooth } from './engine/math.js';
-import { World } from './film/world.js';
-import { loadRobot } from './film/robot.js';
-import { LAND_T } from './film/constants.js';
-import { PAL } from './film/palette.js';
-import { $ } from './ui/dom.js';
-import { createMotion } from './ui/motion.js';
-import { createScroll } from './ui/scroll.js';
-import { createCopy } from './ui/copy.js';
-import { createTitleCard } from './ui/titleCard.js';
-import { createChapters } from './ui/chapters.js';
-import { createAgents } from './ui/agents.js';
-import { createRings } from './ui/rings.js';
-import { createTutorial } from './ui/tutorial.js';
-import { createHud } from './ui/hud.js';
-import { setupDownloads } from './ui/downloads.js';
 
-const params = new URLSearchParams(location.search);
-const coarse = matchMedia('(pointer: coarse)').matches;
-const mobile = matchMedia('(max-width: 760px)').matches || (coarse && Math.min(innerWidth, innerHeight) < 700);
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-scrollTo(0, 0);
+import { $, rtNow } from './util.js';
+import { S } from './state.js';
+import { gl, cv } from './gl/context.js';
+import { startPrograms, progReady, pollPrograms, useProg, prog } from './gl/programs.js';
+import { initTextures, cliffTex, bindCliffTextures } from './gl/textures.js';
+import { SCR, VIEWS, vOcean, glow, resize, sizeCv, watchViews, useView, present } from './views.js';
+import { T, introUniforms } from './scenes/intro.js';
+import { par, cliffUniforms } from './scenes/cliff.js';
+import { initVideo, initVideoTextures, initFrameCache, vidSync, resetSchool, oceanUniforms } from './scenes/ocean/index.js';
+import { introDom, noGL, setWaiting } from './ui/intro.js';
+import { initDownload } from './ui/download.js';
+import { initInput } from './input.js';
+import { initDebug } from './debug.js';
 
-/** Shared state of the page. F is the film position; tIntro the seconds since the film started. */
-const app = { F: 0, fOverride: null, clock: 0, tIntro: 0, full: true, ready: false, navUntil: 0, pulse: 0, paused: false };
+const liveB = $('live');
 
-const stage = new Stage($('#stage'));
-const input = new Input();
-const world = new World({ mobile });
-const motion = createMotion(app);
-const scroll = createScroll(app);
-motion.onChange((full) => scroll.setSmooth(full));
-const copy = createCopy(app, scroll);
-world.free = copy.free; // the film keeps the grown tree inside this band while the Flow and Night copy show
-const card = createTitleCard(app);
-const chapters = createChapters(app, { scroll, copy, card });
-const agents = createAgents(app, { world, copy, card });
-const rings = createRings(app, { world, copy, card });
-const tutorial = createTutorial(app, { world, scroll, input, motion });
-const hud = createHud(app, { world, tutorial });
-setupDownloads();
-
-// a tap on the film: a crown in Flow, a ring in Grain
-input.onTap(() => {
-  if (!app.ready || tutorial.isOpen) return;
-  if (app.F > 0.95 && app.F < 1.95) agents.tap(input.ndc);
-  else if (app.F > 2.1 && app.F < 2.94) rings.tap(input.ndc);
-});
-
-// ── per frame ──
-let landedFlash = false;
-function updatePage(dt) {
-  const copyShown = copy.update();
-  const shot = chapters.update();
-  card.update(copyShown);
-  hud.update(shot);
-  agents.update(dt);
-  document.body.classList.toggle('is-pointing', world.hover >= 0 || world.ring.hover >= 0);
-  rings.update(dt);
-  tutorial.update();
+/** ■ LIVE: pause or resume every motion on the page (jellyfish, fish, waves). */
+function setPaused(v) {
+  S.paused = v;
+  liveB.classList.toggle('off', v);
+  liveB.lastElementChild.textContent = v ? 'PAUSED' : 'LIVE';
+  liveB.setAttribute('aria-label', v ? 'Phát chuyển động' : 'Tạm dừng chuyển động');
+  if (S.glReady) vidSync();
 }
 
-function frame(dt) {
-  app.clock += dt;
-  app.tIntro += dt;
-  app.F = app.fOverride ?? scroll.filmAt(scrollY);
-  input.enabled = app.ready && (!app.full || app.tIntro > LAND_T) && !tutorial.isOpen;
-  input.update(dt, world.camera);
-  world.update(dt, app.F, { input, tIntro: app.tIntro, calm: !app.full });
-  // calm mode, across a long camera move: the second pass holds the old view and the picture dissolves
-  if (world.dissolve.on) {
-    stage.setPasses(world, { scene: world.scene, camera: world.camB });
-    stage.u.dissolve.value = world.dissolve.p;
-  } else if (stage.bActive) {
-    stage.setPasses(world);
-    stage.u.dissolve.value = 0;
+// Clocks (s): the school, the waves, and when the page was revealed (drives the foam that tears open over the hero).
+const clock = { start: performance.now(), last: performance.now(), school: 0, waves: 2, reveal: -1e9 };
+
+/**
+ * Sets up the program and uniforms for one draw of view `v`. `o` overrides the clocks for debugging:
+ * t intro · ht waves · st school · rt page clock · ba seconds since reveal · sty / split draw style and compare bar.
+ */
+function setupView(v, o = {}) {
+  if (!useProg(v === SCR ? 0 : v === vOcean ? 2 : 1)) return false;   // still compiling
+  useView(v);
+  const u = prog.u;
+  gl.uniform1f(u.uRT, o.rt ?? rtNow());
+  let sty = 0, split = 1e9;
+  if (v === SCR) introUniforms(u, o.t ?? 0);
+  else if (v === vOcean) {
+    oceanUniforms(u, o.st ?? clock.school);
+    // On reveal: white foam (continuing the intro's white) holds ~0.5 s, then tears open in patches.
+    const ba = o.ba ?? rtNow() - clock.reveal;
+    if (ba >= 0 && ba < 3) { const fw = ba < 0.55 ? 1 : Math.exp(-(ba - 0.55) / 0.3); gl.uniform4f(u.uBub, ba, 1, fw, fw); }
+    sty = o.sty ?? 0;                                        // other draw styles and the compare bar: debug only
+    const k = o.split ?? 1; split = k > 0.999 ? 1e9 : k * S.W;
+  } else {
+    if (!cliffTex.list) return false;
+    bindCliffTextures();
+    cliffUniforms(u, o.ht ?? clock.waves, 1);
   }
-  if (app.full && !landedFlash && app.tIntro > LAND_T) { landedFlash = true; app.pulse = 1; }
-  app.pulse = Math.max(0, app.pulse - dt * 1.6);
-  stage.u.pulse.value = app.pulse * app.pulse;
-  const introFade = app.full ? 1 - smooth(0.1, 1.5, app.tIntro) : 1 - smooth(0, 0.8, app.tIntro);
-  // the picture dims under a title card, as a film does between chapters
-  stage.u.fade.value = Math.max(introFade, card.shown() * 0.42);
-  if (app.full) stage.u.time.value += dt; // the film grain stands still in calm mode
-  stage.render();
-  updatePage(dt);
+  gl.uniform1i(u.uSty, sty); gl.uniform1f(u.uSplit, split);
+  return true;
 }
 
-// ── loop ──
-const adapt = createAdaptiveQuality(stage);
-let rafId = 0, last = performance.now(), started = false;
-function loop(now) {
-  rafId = requestAnimationFrame(loop);
-  const raw = (now - last) / 1000;
-  last = now;
-  scroll.raf(now);
-  if (app.paused) return;
-  adapt(raw);
-  frame(Math.min(raw, 1 / 20));
-}
-function start() {
-  started = true;
-  cancelAnimationFrame(rafId);
-  last = performance.now();
-  rafId = requestAnimationFrame(loop);
-}
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) cancelAnimationFrame(rafId);
-  else if (started) start();
-});
-
-// a resize while the film is still loading waits until everything exists
-let resizeTimer, needResize = false;
-function onResize() {
-  rings.resize();
-  if (!app.ready) { needResize = true; return; }
-  needResize = false;
-  stage.resize(innerWidth, innerHeight);
-  world.resize(innerWidth, innerHeight);
-  scroll.resize();
-  copy.measure();
-}
-addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(onResize, 120); });
-
-// Test hook: drive the film from the console or a browser test (setF, step, skipIntro…).
-window.__ortres = {
-  app, stage, input, world,
-  setF(v) { app.fOverride = v; },
-  goTo: scroll.goTo,
-  setMotion: motion.set,
-  send: agents.send,
-  open: tutorial.open,
-  setSource: tutorial.setSource,
-  skipIntro() { app.tIntro = Math.max(app.tIntro, LAND_T + 4); },
-  step(n = 1, dt = 1 / 60) { for (let i = 0; i < n; i++) frame(dt); return { F: app.F, tIntro: app.tIntro }; },
-};
-
-// ── boot: build everything behind the veil, compile every pipeline, then let the seed fall ──
-const veil = $('#veil'), veilBar = $('#veil-bar'), veilMsg = $('#veil-msg');
-const breathe = () => new Promise((r) => setTimeout(r, 0));
-function progress(p, msg) { veilBar.style.width = `${Math.round(p * 100)}%`; if (msg) veilMsg.textContent = msg; }
-
-async function boot() {
-  motion.set(app.full, false);
-  try {
-    progress(0.08, 'Starting the renderer');
-    await stage.init({ mobile, forceWebGL: params.has('webgl'), colors: PAL });
-    progress(0.24, 'Waking the traveller');
-    const robot = await loadRobot({ mobile }).catch((err) => { console.warn('[ortres] traveller model not loaded, using the stand-in', err); return null; });
-    progress(0.36, 'Growing the tree');
-    await breathe();
-    await world.init({ robot });
-    stage.onPass = (i) => world.beforePass(i);
-    $('#cr-made').textContent = `${world.count.toLocaleString('en-US')} points of light, drawn live in your browser with ${stage.backend}`;
-    $('#cr-robot').textContent = world.robotFromForma ? 'Modelled in Forma, then turned into points of light' : 'A small robot made of points of light';
-    stage.setPasses(world);
-    // compile every pipeline now, so the first scroll through each shot does not stutter
-    const shots = [0, 1.3, 2.5, 3.5, 4.66, 4.95];
-    for (let i = 0; i < shots.length; i++) {
-      progress(0.5 + (i / shots.length) * 0.46, `Lighting shot ${Math.min(5, i + 1)} of 5`);
-      world.update(1 / 60, shots[i], { input, tIntro: shots[i] === 0 ? 1.5 : 9, calm: !app.full });
-      stage.render();
-      await breathe();
+let waiting = false;
+function frame(ms) {
+  const dt = Math.min(0.05, (ms - clock.last) / 1000); clock.last = ms;
+  par.x += (par.tx - par.x) * 0.06; par.y += (par.ty - par.y) * 0.06;
+  pollPrograms();
+  if (S.introOn) {
+    const ready = progReady(0);
+    if (waiting === ready) { waiting = !ready; setWaiting(waiting); }   // "Đang chuẩn bị" while the shader compiles
+    if (!ready) clock.start = ms;                          // the intro clock starts once its shader is ready
+    const t = (ms - clock.start) / 1000;
+    if (ready && setupView(SCR, { t })) {
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      glow.x.globalCompositeOperation = 'copy';
+      glow.x.drawImage(cv, 0, 0, glow.c.width, glow.c.height);
+      if (t >= T.white) endIntro();                        // fully white: on to the page
     }
-    // and the calm dissolve: the second pass draws the same scene from the camera holding the old view
-    world.update(1 / 60, 2.0, { input, tIntro: 9, calm: true });
-    stage.setPasses(world, { scene: world.scene, camera: world.camB });
-    stage.u.dissolve.value = 0.5;
-    stage.render();
-    stage.setPasses(world);
-    stage.u.dissolve.value = 0;
-    await breathe();
-    world.packets.length = 0;
-    world.returned = 0;
-    scroll.start();
-    progress(1, 'Ready');
-    stage.u.fade.value = 1;
-    app.ready = true;
-    if (needResize) onResize();
-    veil.classList.add('is-gone');
-    document.body.classList.remove('is-loading');
-    document.body.classList.add('is-ready');
-    app.tIntro = 0;
-    start();
-  } catch (err) {
-    console.error('[ortres] failed to start', err);
-    veilMsg.textContent = 'This film needs a browser with WebGPU or WebGL2. Try a current version of Chrome, Edge, Safari or Firefox.';
-    veil.classList.add('is-error');
+  } else {
+    if (!S.paused) { clock.school += dt; clock.waves += dt; }
+    for (const v of VIEWS) if (v.vis && v.pw > 1 && setupView(v)) { gl.drawArrays(gl.TRIANGLES, 0, 3); present(v); }
   }
+  vidSync();
+  requestAnimationFrame(frame);
 }
+
+/** Intro over (or SKIP / Esc): the white fades off the page, foam continues it over the hero, the school restarts. */
+function endIntro(instant = false) {
+  if (!S.introOn) return;
+  S.introOn = false; waiting = false; setWaiting(false);
+  introDom(false, instant);
+  sizeCv();
+  clock.reveal = instant ? -1e9 : rtNow();
+  resetSchool(); clock.school = 0;
+}
+
+/** ↺ Watch the intro again (footer). */
+function playIntro() {
+  if (S.introOn) return;
+  S.introOn = true; introDom(true); sizeCv();
+  clock.start = clock.last = performance.now(); setPaused(false);
+}
+
+function boot() {
+  initDownload();
+  liveB.addEventListener('click', () => setPaused(!S.paused));
+  $('skip').addEventListener('click', () => (S.glReady ? endIntro() : introDom(false)));
+  $('replay').addEventListener('click', () => { if (S.glReady) playIntro(); });
+  if (!gl) { noGL(); return; }
+
+  // GPU reset: keep the last frame (or go straight to the static page mid-intro). When the context comes back,
+  // reload to rebuild shaders and textures, at most once a minute in case the GPU keeps resetting.
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (S.introOn) noGL(); });
+  cv.addEventListener('webglcontextrestored', () => {
+    const t = +sessionStorage.getItem('ortres-gl') || 0;
+    if (Date.now() - t > 6e4) { sessionStorage.setItem('ortres-gl', Date.now()); location.reload(); }
+  });
+
+  startPrograms(S.introOn);
+  initVideoTextures();
+  initTextures();
+  initFrameCache();
+  watchViews();
+  initInput();
+  addEventListener('keydown', (e) => { if (S.introOn && e.key === 'Escape') endIntro(); });
+  if (new URLSearchParams(location.search).has('debug')) initDebug({ setupView, endIntro, playIntro, clock });
+
+  S.glReady = true;
+  resize();
+  initVideo();                                             // load the clip while the intro plays
+  setPaused(false);
+  if (!S.introOn) introDom(false, true);
+  requestAnimationFrame(frame);
+}
+
 boot();

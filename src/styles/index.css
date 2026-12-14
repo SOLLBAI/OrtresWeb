@@ -1,8 +1,13 @@
-/* ORTRES · One Root · Lavender Noir. One file per part of the page, in this order. */
+/* Load order matters: it is the cascade order of the original single stylesheet. */
 @import './tokens.css';
 @import './base.css';
-@import './chrome.css';
-@import './copy.css';
-@import './overlays.css';
-@import './player.css';
-@import './credits.css';
+@import './intro.css';
+@import './grid.css';
+@import './header.css';
+@import './controls.css';
+@import './hero.css';
+@import './download.css';
+@import './views.css';
+@import './how.css';
+@import './footer.css';
+@import './responsive.css';

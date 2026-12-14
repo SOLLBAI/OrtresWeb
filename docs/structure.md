@@ -1,110 +1,110 @@
 # Cấu trúc dự án
 
-Trang web Ortres là **một trang duy nhất**: một "bộ phim" 3D chạy theo thanh cuộn (5 cảnh) để giới thiệu
-Ortres, kết thúc bằng nút tải ứng dụng. Không có backend, không có router, không có framework UI:
-Vite + three.js (WebGPU, tự lùi về WebGL2) + GSAP + Lenis.
+Trang web Ortres là **một trang duy nhất**: giới thiệu Ortres và cho tải ứng dụng. Không backend, không router,
+không framework UI. Chỉ có Vite, WebGL2 viết tay và CSS thuần.
+
+Mọi hình ảnh động trên trang được vẽ bằng **một shader WebGL2** theo kiểu chấm halftone (như video in lưới chấm):
+
+| Cảnh | Ở đâu trên trang | Nội dung |
+| --- | --- | --- |
+| Intro | Phủ cả màn hình lúc mở trang | Giọt nước rơi chậm, chạm mặt nước, bắn cột nước, gợn sóng, rồi trắng xoá và trang hiện ra |
+| Ocean | Mục đầu trang (hero) | Con sứa phát sáng (video Pexels), đàn cá nhỏ bơi quanh, đèn pin theo con trỏ |
+| Cliff | Footer | Người đứng trên vách đá lúc hoàng hôn, biển động, parallax theo chuột, chạm vào nước ra gợn sóng |
 
 ## Thư mục
 
 ```
 OrtresWeb/
-├── index.html              Toàn bộ chữ trên trang + khung HTML của các lớp phủ
-├── public/assets/          File tĩnh, phục vụ nguyên trạng
-│   ├── brand/              Logo, favicon
-│   └── models/             traveller.glb (con robot, làm bằng Forma)
+├── index.html                 Toàn bộ chữ và khung HTML của trang
+├── public/assets/
+│   ├── brand/                 Favicon
+│   └── img/                   Ảnh cảnh vách đá: hero_fg.jpg + 3 ảnh dữ liệu hero_m1..3.png
 ├── src/
-│   ├── main.js             Điểm vào: tạo mọi thứ, vòng lặp khung hình, màn hình tải
-│   ├── config.js           Cài đặt cho chủ trang: link tải, video hướng dẫn
-│   ├── content.js          Nội dung mà code cần: 5 cảnh, 5 agent mẫu, 5 lớp harness
-│   ├── engine/             Phần dùng chung, không biết gì về câu chuyện
-│   │   ├── stage.js        Renderer + hậu kỳ (bloom, vignette, grain, chuyển cảnh mờ dần)
-│   │   ├── input.js        Con trỏ: tia rẽ lá, nhấn giữ để tua nhanh, chạm để chọn
-│   │   ├── cameraPath.js   Camera theo keyframe (spline Catmull-Rom)
-│   │   ├── sky.js          Bầu trời sao + dải Ngân Hà
-│   │   ├── math.js         clamp/smooth/band/ease, RNG có seed, chiếu điểm 3D ra pixel
-│   │   └── adaptiveQuality.js  Giảm độ phân giải khi máy yếu
-│   ├── film/               Thế giới 3D
-│   │   ├── world.js        Lớp World: trạng thái phim + update() mỗi khung hình
-│   │   ├── cameraKeys.js   Đường đi của camera qua cả 5 cảnh
-│   │   ├── constants.js    Số đo dùng chung (vị trí mặt cắt, khung màn hình, …)
-│   │   ├── palette.js      Toàn bộ màu của phim
-│   │   ├── tree.js         Sinh cây (cành, rễ) và rải điểm sáng lên cây
-│   │   ├── robot.js        Nạp robot từ .glb thành điểm; bản dự phòng nếu không nạp được
-│   │   └── layers/         Mỗi vật thể 3D một file (shader TSL)
-│   │       ├── treeDots.js   Cây ~200k điểm, gói việc chạy trên cành, lá bay thành màn hình/sao
-│   │       ├── disc.js       Đĩa vòng sáng dưới đất
-│   │       ├── glows.js      Ánh sáng ở gốc, quầng tím, hạt giống rơi
-│   │       ├── slice.js      Mặt cắt thân cây (5 vòng) xoắn thành thiên hà
-│   │       ├── traveller.js  Con robot
-│   │       └── shared.js     Hàm dựng vật liệu/sprite dùng chung
-│   ├── ui/                 Lớp trang web (DOM) nằm trên canvas
-│   │   ├── dom.js          $, $$, announce (cho trình đọc màn hình), setOpacity
-│   │   ├── motion.js       Công tắc Motion (đầy đủ / êm), nhớ lựa chọn
-│   │   ├── scroll.js       Cuộn ↔ vị trí phim F, bay tới một cảnh
-│   │   ├── copy.js         Khối chữ từng cảnh, lớp tối phía sau, gợi ý "Scroll to grow"
-│   │   ├── chapters.js     Thanh chương bên phải, link data-f, tấm tiêu đề khi sang cảnh
-│   │   ├── titleCard.js    Tấm tiêu đề giữa các cảnh (GSAP)
-│   │   ├── agents.js       Cảnh 02: gửi việc cho agent, nhãn trên tán cây
-│   │   ├── rings.js        Cảnh 03: chọn một lớp harness, nhãn ghim vào vòng
-│   │   ├── tutorial.js     Cảnh 04: màn hình video trong lá + trình phát toàn màn hình
-│   │   ├── hud.js          Timecode và dòng thông số ở góc
-│   │   └── downloads.js    Nút Download theo hệ điều hành của khách
-│   └── styles/             CSS, mỗi file một phần trang (thứ tự nạp trong index.css)
-└── docs/                   Tài liệu này
+│   ├── main.js                Điểm vào: khởi động, vòng lặp khung hình, intro ⇄ trang, nút LIVE
+│   ├── config.js              Cài đặt cho chủ trang: lệnh cài, link tải, video sứa
+│   ├── state.js               Trạng thái dùng chung (S): đang intro?, tạm dừng?, cỡ khung đang vẽ
+│   ├── util.js                $, clamp, ease, sstep, đồng hồ trang
+│   ├── views.js               Các khung vẽ (cả màn hình, hero, footer): kích thước, chép ảnh ra canvas 2D
+│   ├── input.js               Con trỏ: parallax và gợn sóng ở footer, đèn pin và cá giật mình ở hero
+│   ├── debug.js               window.__ortres (chỉ khi URL có ?debug)
+│   ├── gl/
+│   │   ├── context.js         Ngữ cảnh WebGL2 duy nhất, hàm tạo texture
+│   │   ├── programs.js        3 bản dịch của shader (intro / cliff / ocean) và bản đang dùng
+│   │   └── textures.js        Atlas ký tự ASCII, ảnh cảnh vách đá
+│   ├── shaders/               Shader chính, chia theo cảnh (ráp lại theo thứ tự trong index.js)
+│   │   ├── header.glsl        Khai báo uniform, hàm dùng chung
+│   │   ├── intro.glsl         Dò tia giọt nước, khúc xạ, phản chiếu, gợn sóng
+│   │   ├── cliff.glsl         Hoàng hôn, mặt biển, sóng vỡ, vách đá, người
+│   │   ├── ocean.glsl         Video sứa, đàn cá, bọt, đèn pin
+│   │   └── style.glsl         Lên tông tím và phủ lưới chấm, hàm main()
+│   ├── scenes/
+│   │   ├── intro.js           Vật lý giọt nước và đường đi camera theo thời gian
+│   │   ├── cliff.js           Khớp ảnh vào footer, giữ chữ không đè lên người và mặt trời, gợn sóng
+│   │   └── ocean/
+│   │       ├── index.js       Ghép cảnh sứa: video + đàn cá + đèn pin
+│   │       ├── video.js       Phát video, đưa khung lên GPU, tự cân sáng, khung cắt bám theo con sứa
+│   │       ├── frameCache.js  Bộ nhớ khung: sứa bơi qua lại liền mạch, không thấy chỗ lặp
+│   │       └── school.js      Đàn cá (boids 3 chiều)
+│   ├── ui/
+│   │   ├── intro.js           Ẩn/hiện trang quanh intro, lớp trắng tan dần, dòng tiêu đề tự gõ
+│   │   └── download.js        Tab hệ điều hành, lệnh cài, nút chép, nhãn nút tải
+│   └── styles/                CSS, mỗi file một phần trang (thứ tự nạp trong index.css)
+├── tools/
+│   ├── prep_hero.py           Tạo lại ảnh trong public/assets/img/ từ ảnh mẫu
+│   └── src/ref_cliff.webp     Ảnh mẫu của cảnh vách đá
+└── docs/                      Tài liệu này
 ```
 
 ## Luồng chạy
 
-Mọi thứ xoay quanh một con số: **vị trí phim `F`, từ 0 đến 5**. Phần nguyên là cảnh
-(0 Seed, 1 Flow, 2 Grain, 3 Tutorial, 4 Night), phần lẻ là tiến độ trong cảnh đó.
+1. `main.js` khởi động:
+   - gắn nút tải, LIVE, SKIP;
+   - tạo ngữ cảnh WebGL2 (không có thì hiện trang tĩnh, xem `.nogl` trong CSS);
+   - bắt đầu dịch 3 bản shader **song song, không chặn trang**;
+   - nạp ảnh và video.
+2. **Intro**: canvas `#c` phủ cả màn hình. Lần đầu vào, trang ghi "Đang chuẩn bị" trong vài giây chờ dịch shader;
+   các lần sau trình duyệt đã nhớ sẵn bản dịch. Hết intro (hoặc bấm SKIP / Esc) thì lớp trắng tan dần và trang hiện ra.
+3. **Trên trang**, mỗi khung hình (`frame()` trong `main.js`):
+   - mỗi khung đang hiện (hero, footer) được vẽ vào góc của `#c` (lúc này đã ẩn) rồi chép ngay sang canvas 2D
+     của chính khung đó (`views.js`), nhờ vậy khung cuộn theo trang mà không trễ nhịp;
+   - khung nào đã cuộn khuất thì không vẽ.
 
-```
-cuộn trang ──scroll.filmAt()──▶ app.F ──▶ world.update(F)  ──▶ stage.render()   (canvas)
-                                     └──▶ ui/*.update()                         (DOM phủ lên)
-```
+### Vì sao shader dịch thành 3 bản
 
-1. `main.js` khởi động: dựng renderer, nạp robot, dựng thế giới, biên dịch trước shader của từng cảnh
-   (để cuộn lần đầu không giật), rồi mới ẩn màn hình tải.
-2. Mỗi khung hình (`frame()` trong `main.js`):
-   - đọc `scrollY` → `F`;
-   - `world.update()` đặt mọi uniform của shader và vị trí camera theo `F`;
-   - `stage.render()` vẽ;
-   - các module `ui/` cập nhật chữ, nhãn, nút theo `F` và theo vị trí 3D đã chiếu ra màn hình.
-3. Cuộn ngược thì phim chạy ngược: không có gì phụ thuộc vào thứ tự đã xem, chỉ phụ thuộc vào `F`.
-   Ngoại lệ duy nhất: đoạn mở đầu (hạt giống rơi xuống) chạy theo đồng hồ `app.tIntro`.
+Shader rất lớn. Dịch cả khối một lần có máy mất hơn một phút, GPU treo và mất ngữ cảnh. Vì vậy `programs.js` thay
+`uniform int uMode` bằng hằng số (0, 1 hoặc 2) cho từng bản, và trình dịch bỏ hết phần của các cảnh khác.
 
-Trạng thái chung nằm trong object `app` của `main.js` (`F`, `clock`, `tIntro`, `full`, `ready`, …).
-Module nào cần thì nhận `app` qua tham số; không có biến toàn cục nào khác.
+### Video sứa
 
-## Chế độ Motion
-
-- **Đầy đủ**: camera trôi nhẹ, gió lay lá, đĩa xoay, tấm tiêu đề có hiệu ứng chữ.
-- **Êm** (mặc định khi hệ điều hành bật "giảm chuyển động"): không gì tự chuyển động, chỉ cuộn và bấm
-  mới đổi hình. Hai cú bay camera dài được thay bằng cảnh mờ chéo: `stage` vẽ thêm một lượt từ camera
-  thứ hai (`world.camB`) giữ góc nhìn cũ và trộn hai lượt bằng `stage.u.dissolve`.
+- `video.js` phát video Pexels thẳng từ mạng. Video chỉ chạy khi khung sứa thật sự đang được vẽ.
+- `frameCache.js`: ở lượt phát đầu, khung hình được chép vào một texture mảng. Sau đó cảnh chạy qua lại trong bộ nhớ:
+  chậm dần, đứng yên rồi đổi chiều, nên mắt không thấy chỗ nối.
+- Máy không đủ bộ nhớ GPU thì quay về kiểu lặp cũ: tua về đầu đoạn và tan dần.
 
 ## Sửa những thứ hay gặp
 
 | Muốn đổi | Sửa ở đâu |
 | --- | --- |
-| Link tải, video hướng dẫn | `src/config.js` |
+| Lệnh cài, link tải | `src/config.js` (`DOWNLOADS`) |
+| Video sứa (nên tự lưu một bản trước khi lên mạng) | `src/config.js` (`JELLY_VIDEO`) |
 | Chữ trên trang | `index.html` |
-| Tên/màu/việc mẫu của agent | `src/content.js` (`AGENTS`) |
-| Độ dài cuộn của mỗi cảnh | `src/content.js` (`SHOTS[i].length`, đơn vị vh) |
-| Màu của phim | `src/film/palette.js` |
+| Các câu tự gõ ở tiêu đề | `src/ui/intro.js` (`PHRASES`) |
 | Màu, font của chữ và nút | `src/styles/tokens.css` |
-| Góc máy | `src/film/cameraKeys.js` |
-| Khi nào một hiệu ứng bật/tắt theo cuộn | hàm `update*` tương ứng trong `src/film/world.js` |
+| Màu của cảnh (tông tím) | `src/shaders/style.glsl` (`violet`, `dusk`) |
+| Ảnh cảnh vách đá | thay ảnh mẫu, chạy `python tools/prep_hero.py`, rồi tăng `CLIFF_VERSION` trong `src/gl/textures.js` |
+| Nhịp intro | `src/scenes/intro.js` (`DROP`, `JET`, `T`) |
 
 ## Công cụ kiểm tra
 
-Trang để sẵn `window.__ortres` cho console và test trình duyệt:
+Mở trang với `?debug` để có `window.__ortres`:
 
 ```js
-__ortres.app.paused = true;   // dừng vòng lặp thật
-__ortres.skipIntro();         // bỏ qua đoạn hạt giống rơi
-__ortres.setF(2.25);          // ép vị trí phim (null để trả về theo cuộn)
-__ortres.step(60);            // chạy 60 khung hình 1/60 s
+__ortres.end();                                   // bỏ qua intro
+__ortres.sheet([{intro: 2}, {intro: 6}, {hero: 10}], 3, 0.5);   // vẽ đúng các trạng thái thành một bảng ảnh
+__ortres.bench({hero: 10});                       // ms mỗi khung cho một trạng thái
+__ortres.school(30, 1);                           // theo dõi đàn cá trong 30 s
+__ortres.state();                                 // shader đã dịch chưa, cỡ khung, video, bám sứa…
 ```
 
-Thêm `?calm` hoặc `?full` vào URL để ép chế độ Motion, `?webgl` để ép WebGL2.
+`sheet` dựng đúng từng thời điểm nên hai lần chạy cùng tham số ra ảnh giống hệt nhau. Dùng nó để kiểm tra một thay đổi
+có làm khác hình hay không.

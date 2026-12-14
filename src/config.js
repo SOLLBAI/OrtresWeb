@@ -1,13 +1,21 @@
-// Site settings: edit these to ship the page. Nothing else needs to change.
+// Settings for whoever runs the site. Nothing else needs editing to go live.
 
-// The tutorial video. Put the file in public/assets/ and write './assets/tutorial.mp4', or use a hosted URL.
-// Leave '' to show the "not added yet" placeholder.
-export const TUTORIAL_VIDEO = '';
-
-// Download links for the desktop app, per platform. A platform left '' is not offered.
-// With none set, the Download buttons stay hidden and the last shot says downloads are not available yet.
+// Install commands and direct downloads, one per OS. ortres.example is a placeholder domain and '#' means
+// "no link yet": the button then does nothing. `sh` is the prompt shown before the command (never copied).
 export const DOWNLOADS = {
-  windows: '',
-  macos: '',
-  linux: '',
+  win:   { name: 'Windows', sh: '>', cmd: 'irm https://ortres.example/install.ps1 | iex', url: '#' },
+  mac:   { name: 'macOS',   sh: '$', cmd: 'curl -fsSL https://ortres.example/install.sh | sh', url: '#' },
+  linux: { name: 'Linux',   sh: '$', cmd: 'curl -fsSL https://ortres.example/install.sh | sh', url: '#' },
+};
+
+// The jellyfish clip behind the hero, streamed from Pexels (free licence, edits allowed, no credit required; its CDN
+// allows WebGL to read frames). Before going live, save a copy under public/assets/ and point `src` at it.
+//   fx, fy  where the jellyfish sits in the frame before the tracker has measured it (0..1)
+//   pp      the stretch played back and forth (seconds): both ends are where the jellyfish moves least
+//   loop    the old-style loop (rewind + 0.8 s cross-fade), used only when the GPU cannot hold the frame cache
+//   mx      how much the brightest channel counts on top of luminance when measuring brightness
+// Clip: "A jellyfish glowing in dark water", Magda Ehlers, pexels.com/video/2558530 (21.6 s).
+export const JELLY_VIDEO = {
+  src: 'https://videos.pexels.com/video-files/2558530/2558530-sd_960_540_25fps.mp4',
+  mx: 0, fx: 0.6, fy: 0.45, pp: [4.76, 19.56], loop: [3.4, 19.8],
 };

@@ -1,0 +1,10 @@
+/* Canvas frames on the page. Each frame is drawn by WebGL and copied into its own 2D canvas (src/views.js). */
+.view{position:relative;overflow:hidden;background:#000}
+.vc,.vg{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}
+.view.on .vc{opacity:1}
+.vg{filter:blur(8px);mix-blend-mode:screen;pointer-events:none}
+.view.on .vg{opacity:.22}
+
+.nogl .view .vc,.nogl .view .vg,.nogl #replay,.nogl .live,.nogl .fhint{display:none}
+.nogl .view{background:radial-gradient(40% 50% at 66% 45%,rgba(185,167,255,.2),transparent 70%),#000}
+.nogl .fscene{background:radial-gradient(60% 40% at 55% 75%,rgba(185,167,255,.16),transparent 70%),var(--bg)}

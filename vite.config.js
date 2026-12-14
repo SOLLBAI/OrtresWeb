@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite';
 
-// three/examples (GLTFLoader, BloomNode…) import 'three': alias it to the WebGPU build so only one copy ships.
+// Relative base: the built dist/ works from any folder or static host. Shaders are imported as text (?raw).
 export default defineConfig({
   base: './',
-  resolve: { alias: [{ find: /^three$/, replacement: 'three/webgpu' }] },
-  build: { target: 'esnext', chunkSizeWarningLimit: 2000 },
+  build: { target: 'es2022' },
 });

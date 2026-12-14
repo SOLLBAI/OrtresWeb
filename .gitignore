@@ -1,4 +1,8 @@
-node_modules/
-dist/
+node_modules
+dist
 *.log
 .DS_Store
+__pycache__
+# prep_hero.py also writes these; the page does not use them
+public/assets/img/hero_lo.jpg
+public/assets/img/hero_hi.jpg

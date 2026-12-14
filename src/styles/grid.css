@@ -1,0 +1,9 @@
+/* The technical grid: horizontal rules only, running edge to edge while content stays in the 1180px column.
+   No vertical rules: they make the page look like a boxed panel. */
+.wrap{position:relative;max-width:1180px;margin:0 auto}
+.sec{position:relative;border-bottom:1px solid var(--ln)}
+.hatch{height:44px;background:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(185,167,255,.11) 8px 9px)}
+
+.sec,.sh,.steps{border-image:linear-gradient(var(--ln),var(--ln)) 1/1/0 100vw}
+.hatch,.badges{margin-inline:calc(50% - 50vw)}
+.badges{padding-inline:calc(50vw - 50%)}

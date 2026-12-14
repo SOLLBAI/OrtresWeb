@@ -1,19 +1,5 @@
-/* Design tokens. The neutrals and the accent come from the Ortres logo: its chrome and grey neurons for
-   text and lines, its lit purple for what is active. The film's own colours live in src/film/palette.js. */
-:root {
-  --ink: #050409;
-  --text: #eceef4;
-  --muted: #a9acb8;
-  --dim: #8e8f99;            /* the logo's neuron grey: 6.3:1 on ink, safe for the small mono labels */
-  --lav: #b998ff;            /* the logo's lit neuron */
-  --pearl: #f5f6f9;
-  --line: rgba(205, 210, 225, .14);
-  --line-2: rgba(205, 210, 225, .3);
-  --f-display: 'Instrument Serif', 'Times New Roman', serif;
-  --f-body: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
-  --ease: cubic-bezier(.16, 1, .3, 1);
-  --t: .5s;                  /* UI transitions; calm mode shortens them */
-  --pad: clamp(18px, 2.8vw, 44px);
-}
-.is-calm { --t: .18s; }
+/* Colours and fonts. Film colours live in the shader (src/shaders/style.glsl). */
+:root{--bg:#07060b;--tx:#f4f0ff;--mu:#9a95ad;--dim:#6b677e;--ac:#b9a7ff;
+  --ln:rgba(185,167,255,.14);--ln2:rgba(185,167,255,.3);--pl:rgba(236,230,255,.62);
+  --sans:"Inter Tight","Inter","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
