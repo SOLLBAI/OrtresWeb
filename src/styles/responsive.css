@@ -33,7 +33,7 @@
   .alist li{padding:10px 15px 10px 12px;font-size:14px}
   .fcta{padding:96px 18px 56px}
   .fgrid{gap:40px 20px;padding:44px 18px 36px}
-  .fmeta{margin:0 18px;padding:16px 0;font-size:13.5px}
+  .fmeta{margin:0 18px;padding:14px 0}
   .fhint{display:none}
 }
 @media (max-width:520px){

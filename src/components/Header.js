@@ -11,9 +11,14 @@ export const Header = () => `<header class="top">
 /** Lights the link of the section that fills the middle of the screen. */
 export function initNav() {
   const links = [...document.querySelectorAll('.pill a')];
+  const sec = new Map();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    links.forEach((a) => a.classList.toggle('on', a.dataset.sec === e.target.id));
+    links.forEach((a) => a.classList.toggle('on', a.dataset.sec === sec.get(e.target)));
   }), { rootMargin: '-50% 0px -50% 0px' });
-  for (const a of links) { const s = document.getElementById(a.dataset.sec); if (s) io.observe(s); }
+  for (const a of links) {
+    const el = document.getElementById(a.dataset.sec);
+    const box = el?.closest('footer') ?? el;                // the whole footer, cliff scene included, counts as Download
+    if (box) { sec.set(box, a.dataset.sec); io.observe(box); }
+  }
 }

@@ -9,33 +9,35 @@
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.8) 13%,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.8) 13%,#000 30%)}
 .fscene.on .vg{opacity:.16}
 
-.fin{z-index:1}
+/* macOS look: the system font (SF Pro on a Mac, Segoe UI on Windows), small grey links, frosted-glass social buttons. */
+.fin{z-index:1;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,max-content);column-gap:clamp(40px,6.4vw,108px);padding:72px 22px 56px}
-.fword{display:inline-flex;align-items:center;gap:.34em;color:var(--tx);text-decoration:none;font:400 clamp(32px,2.9vw,42px)/1 var(--sans);letter-spacing:-.025em}
+.fword{display:inline-flex;align-items:center;gap:.4em;color:#f5f5f7;text-decoration:none;font:600 clamp(24px,2vw,30px)/1 var(--sf);letter-spacing:-.02em}
 .fword .mark{width:.8em;height:.8em}
-.ftag{margin:24px 0 34px;max-width:23em;color:rgba(236,230,255,.62);font:300 clamp(17px,1.45vw,21px)/1.5 var(--sans);letter-spacing:-.005em}
-.soc{display:flex;align-items:center;gap:26px}
-.soc a{display:grid;place-items:center;color:#ebe6f8;transition:color .2s,transform .2s}
-.soc a:hover{color:var(--ac);transform:translateY(-1px)}
-.soc svg{width:21px;height:21px;fill:currentColor}
+.ftag{margin:14px 0 26px;max-width:23em;color:#a1a1a6;font:400 15px/1.45 var(--sf);letter-spacing:-.01em}
+.soc{display:flex;align-items:center;gap:10px}
+.soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#e8e8ed;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);transition:color .2s,border-color .2s}
+.soc a:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.soc svg{width:16px;height:16px;fill:currentColor}
 .fcol{display:flex;flex-direction:column;align-items:flex-start}
-.fcol h4{margin:4px 0 26px;font:400 clamp(17px,1.3vw,19px)/1.2 var(--sans);letter-spacing:-.01em;color:var(--tx)}
-.fcol a{margin-bottom:16px;color:#a7a2ba;font:300 clamp(15px,1.1vw,16.5px)/1.35 var(--sans);text-decoration:none;transition:color .2s}
-.fcol a:hover{color:#fff}
+.fcol h4{margin:4px 0 14px;font:600 13px/1.3 var(--sf);letter-spacing:-.01em;color:#f5f5f7}
+.fcol a{margin-bottom:10px;color:#a1a1a6;font:400 13px/1.4 var(--sf);letter-spacing:-.01em;text-decoration:none;transition:color .2s}
+.fcol a:hover{color:#f5f5f7;text-decoration:underline;text-underline-offset:3px}
 .fmeta{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;margin:0 22px;
-  padding:20px 0;border-top:1px solid transparent;font:400 14.5px/1.4 var(--sans);color:#9a95ad}
+  padding:16px 0;border-top:1px solid transparent;font:400 12px/1.4 var(--sf);letter-spacing:-.005em;color:#86868b}
 
 /* The rule above the ©: a gap where the head rises through it (--cut0 → --cut1, set by footSpace). */
 .fmeta::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;
   background:linear-gradient(90deg,rgba(185,167,255,.18) var(--cut0,100%),transparent 0 var(--cut1,100%),rgba(185,167,255,.18) 0)}
 .fmeta a,.fmeta button{padding:0;background:none;border:0;color:inherit;font:inherit;text-decoration:none;cursor:pointer;transition:color .2s}
-.fmeta a:hover,.fmeta button:hover{color:#fff}
+.fmeta a:hover,.fmeta button:hover{color:#f5f5f7}
 .fact{display:flex;gap:28px}
 .fhint{color:var(--dim)}
 .fspace{height:max(330px,calc(40vw - 20px))}   /* room for person, sun and sea; footSpace sets the real height */
 
 /* Short laptop screens: tighter footer text so text, person and cliff fit one screen. */
 @media (max-height:720px) and (min-width:981px){
-  .fgrid{padding:26px 22px 22px}.fword{font-size:32px}.ftag{margin:12px 0 16px;font-size:16.5px;line-height:1.45}
-  .soc svg{width:20px;height:20px}.fcol h4{margin:0 0 12px;font-size:18px}.fcol a{margin-bottom:6px;font-size:15.5px}
+  .fgrid{padding:26px 22px 22px}.fword{font-size:24px}.ftag{margin:10px 0 14px}
+  .fcol h4{margin:0 0 10px}.fcol a{margin-bottom:6px}
   .fmeta{padding:11px 0}}
