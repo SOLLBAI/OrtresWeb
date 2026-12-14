@@ -16,7 +16,7 @@ Ba cảnh động, vẽ bằng một shader WebGL2 theo kiểu chấm halftone:
 ```
 OrtresWeb/
 ├── index.html             Khung trang; phần thân do components/ tạo lúc build
-├── public/                Favicon (giữ nguyên tên khi build)
+├── public/                Favicon, logo các agent (giữ nguyên tên khi build)
 ├── src/
 │   ├── main.js            Điểm vào: font, CSS, gọi App
 │   ├── App.js             Khởi động: gắn nút, tạo WebGL, nạp ảnh và video, chạy vòng lặp
@@ -73,6 +73,7 @@ qua lại liền mạch. Máy thiếu bộ nhớ GPU thì quay về kiểu lặp
 | Lệnh cài, link tải, video | `src/config.js` |
 | Chữ của một phần trang | file tương ứng trong `src/components/` |
 | Các câu tự gõ ở tiêu đề | `src/components/Hero.js` (`PHRASES`) |
+| Danh sách agent, logo | `src/components/Agents.js` (`AGENTS`), logo trong `public/agents/` |
 | Màu, font giao diện | `src/styles/tokens.css` |
 | Màu cảnh | `src/services/webgl/shaders/style.glsl` (`violet`, `dusk`) |
 | Ảnh vách đá | thay ảnh mẫu, chạy `python tools/prep_hero.py` |

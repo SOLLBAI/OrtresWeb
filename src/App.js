@@ -10,6 +10,7 @@ import { resize, watchViews } from './services/webgl/views.js';
 import { oceanScene, vidSync } from './features/ocean/index.js';
 import { introDom, noGL } from './components/IntroOverlay.js';
 import { initDownload } from './components/Download.js';
+import { initNav } from './components/Header.js';
 import { initLive, setPaused } from './components/LiveButton.js';
 import { initInput } from './services/pointer.js';
 import { initDebug } from './services/debug.js';
@@ -19,6 +20,7 @@ import { endIntro, playIntro } from './features/intro/flow.js';
 export function boot() {
   setIntroOn(document.documentElement.classList.contains('intro'));
   initDownload();
+  initNav();
   initLive(() => { if (S.glReady) vidSync(); });
   $('skip').addEventListener('click', () => (S.glReady ? endIntro() : introDom(false)));
   $('replay').addEventListener('click', () => { if (S.glReady) playIntro(); });

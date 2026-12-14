@@ -1,10 +1,12 @@
 /* Reset and page-wide basics. */
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);color:var(--tx);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{background:var(--bg);color:var(--tx);scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit}
 ::selection{background:rgba(185,167,255,.35);color:#fff}
-[id]{scroll-margin-top:84px}
+[id]{scroll-margin-top:0}
 :focus-visible{outline:1px solid var(--ac);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-main,footer,.top{overflow-x:clip}
+main,footer{overflow-x:clip}
+/* Each section fills the screen and scrolling settles on its top, so one section is in view at a time. */
+.hero,.block,.fcta,.fsky{scroll-snap-align:start}

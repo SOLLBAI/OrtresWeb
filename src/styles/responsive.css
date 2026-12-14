@@ -11,14 +11,13 @@
   .hero>.view{position:relative;height:64vh;height:64svh}
   .hero>.view::after{background:linear-gradient(0deg,var(--bg) 0,rgba(7,6,11,.55) 20%,rgba(7,6,11,0) 44%)}
   .hfr{position:static;min-height:0}
-  .hmeta{position:absolute;top:0;left:0;right:0;z-index:2}
+  .hmeta{position:absolute;top:60px;left:0;right:0;z-index:2}
   .hl{position:relative;z-index:2;margin-top:-104px}
   .badges{position:relative;z-index:2}
 }
 @media (max-width:700px){
-  .links,.brand .tagx{display:none}
-  .act{margin-left:auto}
-  .brand{padding:0 16px}
+  .pill{display:none}
+  .top{grid-template-columns:1fr auto;padding:14px 16px}
   .hmeta{padding:14px 16px 0 18px}
   .hmeta .lbl{font-size:10px;letter-spacing:.1em}
   .hl{padding:0 18px 32px}
@@ -27,17 +26,12 @@
   .badges span{border-bottom:1px solid var(--ln)}
   .badges span:last-child{border-bottom:0}
   .cmd code{white-space:normal;word-break:break-all;font-size:12px}
-  .how h2{padding:34px 18px 30px}
-  .steps{grid-template-columns:1fr}
-  .steps article{border-bottom:1px solid var(--ln)}
-  .steps article:last-child{border-bottom:0}
-  .alist{grid-template-columns:repeat(2,1fr)}
-  .alist li{padding:18px 22px}
-  .alist li:nth-child(5n){border-right:1px solid var(--ln)}
-  .alist li:nth-child(2n){border-right:0}
-  .alist li:nth-last-child(-n+5){border-bottom:1px solid var(--ln)}
-  .alist li:nth-last-child(-n+2){border-bottom:0}
-  .fcta{padding:56px 18px 44px}
+  .block{padding:96px 18px 64px}
+  .steps{grid-template-columns:1fr;gap:36px;margin-top:48px;text-align:center}
+  .si{margin:0 auto}
+  .alist{gap:10px;margin-top:36px}
+  .alist li{padding:10px 15px 10px 12px;font-size:14px}
+  .fcta{padding:96px 18px 56px}
   .fgrid{gap:40px 20px;padding:44px 18px 36px}
   .fmeta{margin:0 18px;padding:16px 0;font-size:13.5px}
   .fhint{display:none}

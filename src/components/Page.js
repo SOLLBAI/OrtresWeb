@@ -14,10 +14,8 @@ ${Header()}
 <main>
   ${Hero()}
   <div class="wrap">
-    <div class="sec hatch" aria-hidden="true"></div>
     ${HowItWorks()}
     ${Agents()}
-    <div class="sec hatch" aria-hidden="true"></div>
   </div>
 </main>
 

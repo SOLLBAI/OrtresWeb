@@ -1,9 +1,10 @@
 // Footer: call to action, links, and the cliff scene behind them (features/cliff). "Replay intro" is wired in App.js.
 export const Footer = () => `<footer class="foot">
   <div class="wrap">
-    <section class="sec fcta" aria-labelledby="cta-h">
+    <section class="sec fcta" id="get" aria-labelledby="cta-h">
       <p class="lbl"><span class="sq">■</span>Get started</p>
-      <h2 id="cta-h">Try Ortres.<br><span class="ac">Free and open source.</span></h2>
+      <h2 id="cta-h">Try Ortres <span class="ac">today.</span></h2>
+      <p class="csub">Free and open source. Sign in to the agents you already use and start working.</p>
       <div class="row">
         <a class="btn" href="#dl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Download Ortres</a>
         <a class="btn ghost" href="#">Star on GitHub <span aria-hidden="true">↗</span></a>
