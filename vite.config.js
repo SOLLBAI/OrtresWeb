@@ -6,5 +6,5 @@ import { Page } from './src/components/Page.js';
 export default defineConfig({
   base: './',
   build: { target: 'es2022' },
-  plugins: [{ name: 'render-page', transformIndexHtml: (html) => html.replace('<!-- page -->\n', Page()) }],
+  plugins: [{ name: 'render-page', transformIndexHtml: (html) => html.replace(/<!-- page -->\r*\n?/, () => Page()) }],
 });
