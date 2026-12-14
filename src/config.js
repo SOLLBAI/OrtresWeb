@@ -1,5 +1,7 @@
 // Settings for whoever runs the site. Nothing else needs editing to go live.
 
+export const GITHUB_URL = 'https://github.com/SOLLBAI/Ortres';
+
 // Install by command, one tab each (from docs/user/install.md in the Ortres repo). `os` is shown on the right,
 // `sh` is the prompt drawn before each line (never copied), and Copy copies every line.
 const RAW = 'https://raw.githubusercontent.com/SOLLBAI/Ortres/main/scripts';
@@ -11,7 +13,7 @@ export const INSTALL = {
 
 // The download button, per visitor OS. '#' means "no link yet": the button then does nothing.
 export const DOWNLOADS = {
-  win:   { name: 'Windows', tab: 'ps1',  url: '#' },
+  win:   { name: 'Windows', tab: 'ps1',  url: 'https://github.com/SOLLBAI/Ortres/releases/download/v0.1.4-beta.1/Ortres-0.1.4-beta.1-x64.exe' },
   mac:   { name: 'macOS',   tab: 'curl', url: '#' },
   linux: { name: 'Linux',   tab: 'curl', url: '#' },
 };
@@ -24,6 +26,6 @@ export const DOWNLOADS = {
 //   mx      how much the brightest channel counts on top of luminance when measuring brightness
 // Clip: "A jellyfish glowing in dark water", Magda Ehlers, pexels.com/video/2558530 (21.6 s).
 export const JELLY_VIDEO = {
-  src: 'https://videos.pexels.com/video-files/2558530/2558530-sd_960_540_25fps.mp4',
+  src: './assets/hero-banner-video.mp4',
   mx: 0, fx: 0.6, fy: 0.45, pp: [4.76, 19.56], loop: [3.4, 19.8],
 };

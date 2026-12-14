@@ -18,4 +18,8 @@ describe('page', () => {
   it('keeps section links pointing at real sections', () => {
     for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) expect(html, `#${id}`).toContain(`id="${id}"`);
   });
+
+  it('targets #top instead of #dl so download links land on Overview', () => {
+    expect(html).not.toContain('href="#dl"');
+  });
 });
