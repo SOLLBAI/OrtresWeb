@@ -32,4 +32,16 @@ describe('page', () => {
     expect(html).toContain('.AppImage');
     expect(html).toContain('.deb');
   });
+
+  it('points Read the docs and Docs links to ./docs/', () => {
+    expect(html).toContain('<a class="btn ghost" href="./docs/">Read the docs');
+    expect(html).toContain('<a href="./docs/">Docs</a>');
+    const docsMatches = html.match(/href="\.\/docs\/"/g) || [];
+    expect(docsMatches.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('renders the loading spinner inside the intro overlay', () => {
+    expect(html).toContain('class="prep" role="status"');
+    expect(html).toContain('class="prep-spin"');
+  });
 });
