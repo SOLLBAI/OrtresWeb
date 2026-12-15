@@ -1,7 +1,8 @@
 // Install by command: one tab per method (curl, PowerShell, npx), the OS it suits on the right, the command lines
-// in a box with a Copy column. The download button's label follows the visitor's OS. Both come from src/config.js.
+// in a box with a Copy column. Default tab follows the visitor's OS. Both come from src/config.js.
 import { $ } from '../utils/dom.js';
-import { DOWNLOADS, INSTALL } from '../config.js';
+import { INSTALL, OS_TAB } from '../config.js';
+import { detectOS } from '../services/releases.js';
 
 const tab = (k) => `<button class="tab" role="tab" data-tab="${k}" type="button">${k}</button>`;
 
@@ -14,7 +15,7 @@ export const Download = () => `<div class="dl" id="dl">
         </div>`;
 
 export function initDownload() {
-  const cmd = $('dlcmd'), btn = $('dlbtn'), copy = $('dlcopy'), os = $('dlos');
+  const cmd = $('dlcmd'), copy = $('dlcopy'), os = $('dlos');
   const tabs = [...document.querySelectorAll('#dl .tab')];
   let lines = [];
 
@@ -39,10 +40,7 @@ export function initDownload() {
     };
   });
 
-  const pf = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
-  const d = DOWNLOADS[/mac|iphone|ipad/.test(pf) ? 'mac' : /linux|android|x11|cros/.test(pf) ? 'linux' : 'win'];
-  btn.lastElementChild.textContent = 'Download for ' + d.name; btn.href = d.url;
-  setTab(d.tab);
+  setTab(OS_TAB[detectOS()]);
 
   let reset = 0;
   copy.onclick = async () => {
@@ -56,5 +54,4 @@ export function initDownload() {
     copy.textContent = ok ? 'Copied' : /mac/i.test(navigator.platform) ? '⌘ + C' : 'Ctrl + C';
     clearTimeout(reset); reset = setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   };
-  btn.addEventListener('click', (e) => { if (btn.getAttribute('href') === '#') e.preventDefault(); });
 }
