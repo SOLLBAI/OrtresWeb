@@ -1,0 +1,114 @@
+{
+  "sections": [
+    {
+      "title": "Overview",
+      "items": [
+        {
+          "title": "Ortres Documentation",
+          "slug": "",
+          "file": "index.md"
+        }
+      ]
+    },
+    {
+      "title": "Getting Started",
+      "items": [
+        {
+          "title": "What Is Ortres?",
+          "slug": "getting-started/what-is-ortres",
+          "file": "getting-started/what-is-ortres.md"
+        },
+        {
+          "title": "Installation",
+          "slug": "getting-started/installation",
+          "file": "getting-started/installation.md"
+        },
+        {
+          "title": "Quick Start",
+          "slug": "getting-started/quick-start",
+          "file": "getting-started/quick-start.md"
+        }
+      ]
+    },
+    {
+      "title": "Providers & Models",
+      "items": [
+        {
+          "title": "Supported Providers",
+          "slug": "providers/overview",
+          "file": "providers/overview.md"
+        },
+        {
+          "title": "Local Models",
+          "slug": "providers/local-models",
+          "file": "providers/local-models.md"
+        }
+      ]
+    },
+    {
+      "title": "Core Features",
+      "items": [
+        {
+          "title": "Teams & Threads",
+          "slug": "features/teams-and-threads",
+          "file": "features/teams-and-threads.md"
+        },
+        {
+          "title": "Composer & Context",
+          "slug": "features/composer-and-context",
+          "file": "features/composer-and-context.md"
+        },
+        {
+          "title": "Permissions & Safety",
+          "slug": "features/permissions-and-safety",
+          "file": "features/permissions-and-safety.md"
+        },
+        {
+          "title": "Git & Terminal",
+          "slug": "features/git-and-terminal",
+          "file": "features/git-and-terminal.md"
+        },
+        {
+          "title": "Workflows & MCP",
+          "slug": "features/workflows-and-mcp",
+          "file": "features/workflows-and-mcp.md"
+        }
+      ]
+    },
+    {
+      "title": "Remote & Mobile",
+      "items": [
+        {
+          "title": "Remote Access",
+          "slug": "remote/remote-access",
+          "file": "remote/remote-access.md"
+        },
+        {
+          "title": "Mobile App",
+          "slug": "remote/mobile",
+          "file": "remote/mobile.md"
+        },
+        {
+          "title": "Encrypted Remote Control",
+          "slug": "remote/encrypted-remote-control",
+          "file": "remote/encrypted-remote-control.md"
+        }
+      ]
+    },
+    {
+      "title": "Reference",
+      "items": [
+        {
+          "title": "Privacy & Network Calls",
+          "slug": "reference/privacy-and-network",
+          "file": "reference/privacy-and-network.md"
+        },
+        {
+          "title": "FAQ",
+          "slug": "reference/faq",
+          "file": "reference/faq.md"
+        }
+      ]
+    }
+  ]
+}

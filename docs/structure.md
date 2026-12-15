@@ -15,14 +15,23 @@ Ba cảnh động, vẽ bằng một shader WebGL2 theo kiểu chấm halftone:
 
 ```
 OrtresWeb/
-├── index.html             Khung trang; phần thân do components/ tạo lúc build
+├── index.html             Khung trang chủ; phần thân do components/ tạo lúc build
+├── docs.html              Khung trang tài liệu (Read the Docs), dùng cho src/docs/plugin.js
 ├── public/                Favicon, logo Ortres (brand/), logo các agent (giữ nguyên tên khi build)
 ├── src/
-│   ├── main.js            Điểm vào: font, CSS, gọi App
+│   ├── main.js            Điểm vào trang chủ: font, CSS, gọi App
+│   ├── docs.js            Điểm vào trang docs: font, tokens + docs.css, gọi client.js
 │   ├── App.js             Khởi động: gắn nút, tạo WebGL, nạp ảnh và video, chạy vòng lặp
 │   ├── config.js          Lệnh cài, link tải, video sứa
 │   ├── state.js           Trạng thái dùng chung (S, chỉ đọc) và các hàm set…
 │   ├── assets/images/     Ảnh cảnh vách đá
+│   ├── content/docs/web/  Nội dung tài liệu người dùng (*.md + sidebar.json)
+│   ├── docs/              Hệ thống render trang docs tĩnh
+│   │   ├── markdown.js    Parse frontmatter & render Markdown sang HTML + TOC
+│   │   ├── loader.js      Đọc sidebar.json và các file .md (chỉ chạy trong Node)
+│   │   ├── render.js      Render khung HTML 3 cột và search index
+│   │   ├── plugin.js      Plugin Vite: serve /docs/* lúc dev và xuất HTML tĩnh lúc build
+│   │   └── client.js      Menu drawer mobile, copy code, TOC scroll-spy, tìm kiếm
 │   ├── components/        Mỗi phần trang một file: Header, Hero, Download, LiveButton,
 │   │                      AppShot, HowItWorks, Agents, Footer, IntroOverlay; Page.js ghép lại
 │   ├── features/          Mỗi cảnh một thư mục: code + shader của cảnh đó
@@ -34,10 +43,10 @@ OrtresWeb/
 │   │   ├── pointer.js     Chuột / chạm cho hero và footer
 │   │   └── debug.js       window.__ortres (khi URL có ?debug)
 │   ├── utils/             dom.js, math.js, time.js
-│   └── styles/            CSS, mỗi phần trang một file (thứ tự trong index.css)
-├── tests/                 Test (Vitest): npm test
+│   └── styles/            CSS, mỗi phần trang một file (thứ tự trong index.css); docs.css cho trang docs
+├── tests/                 Test (Vitest): npm test (gồm cả tests/docs.test.js)
 ├── tools/prep_hero.py     Tạo lại ảnh vách đá từ tools/src/ref_cliff.webp
-└── docs/
+└── docs/                  Tài liệu nội bộ cho dev (rules.md, structure.md)
 ```
 
 Không có `hooks/` và `.env.example`: trang không dùng React, không có biến môi trường hay bí mật.
@@ -79,6 +88,8 @@ qua lại liền mạch. Máy thiếu bộ nhớ GPU thì quay về kiểu lặp
 | Màu cảnh | `src/services/webgl/shaders/style.glsl` (`violet`, `dusk`) |
 | Ảnh vách đá | thay ảnh mẫu, chạy `python tools/prep_hero.py` |
 | Nhịp intro | `src/features/intro/scene.js` (`DROP`, `JET`, `T`) |
+| Nội dung, mục lục trang docs | `src/content/docs/web/` và `src/content/docs/web/sidebar.json` |
+| Bố cục, giao diện trang docs | `src/docs/`, `src/styles/docs.css` |
 
 ## Kiểm tra
 

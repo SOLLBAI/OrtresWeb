@@ -9,7 +9,7 @@ import { setPaused } from '../../components/LiveButton.js';
 /** When the intro started (ms, rAF clock). The loop holds it at "now" until the intro shader is ready. */
 export const introClock = { start: performance.now() };
 
-let waiting = false;
+let waiting = null;
 /** "Preparing" while the intro shader compiles. */
 export function showWaiting(on) {
   if (on !== waiting) { waiting = on; setWaiting(on); }

@@ -8,7 +8,7 @@ export const IntroOverlay = () => `<canvas id="c" aria-hidden="true"></canvas>
 <canvas id="glow" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 <button class="skip" id="skip" type="button">SKIP</button>
-<div class="prep" aria-hidden="true">Preparing</div>`;
+<div class="prep" role="status" aria-live="polite"><span class="prep-spin" aria-hidden="true"></span><span class="prep-txt">Preparing</span></div>`;
 
 const root = () => document.documentElement;
 
@@ -18,6 +18,7 @@ export function introDom(on, instant = false) {
   root().classList.toggle('intro', on);
   flash.classList.remove('on');
   if (on) { scrollTo({ top: 0, behavior: 'instant' }); return; }
+  root().classList.remove('wait');
   if (!instant) { void flash.offsetWidth; flash.classList.add('on'); }   // restart the fade from the intro's white
   startTyping();
 }
