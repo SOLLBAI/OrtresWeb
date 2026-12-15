@@ -17,7 +17,7 @@ export const Hero = () => `<section class="hero" id="top" aria-labelledby="hero-
         <h1 id="hero-h">One app for<br><span class="ac"><span id="tw" aria-hidden="true">every coding agent.</span><span class="sr">every coding agent.</span></span></h1>
         <p class="lead">Run Claude Code, Codex, Cursor and other coding agents in one app, on the subscriptions you already have.</p>
         <div class="row">
-          <a class="btn" id="dlbtn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg><span>Download</span></a>
+          <a class="btn" id="dlbtn" href="#get"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg><span>Download</span></a>
           <a class="btn ghost" href="#">Read the docs <span aria-hidden="true">↗</span></a>
         </div>
         ${Download()}
